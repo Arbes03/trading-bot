@@ -47,6 +47,12 @@ Kosten: 0 €. Du brauchst nur ein kostenloses GitHub-Konto.
 
 Gut zu wissen: GitHub startet geplante Läufe oft stark verspätet (teils nur alle 6–10 Stunden). Deshalb startet jeder Lauf nach etwa 10 Minuten Pause den nächsten selbst, so prüft der Bot etwa alle 15 Minuten. Der Zeitplan springt nur ein, falls diese Kette einmal abreißt.
 
+**So bleibt der Bot zuverlässig:**
+- Jeder Lauf startet nach etwa 10 Minuten den nächsten selbst; der Zeitplan springt ein, falls diese Kette abreißt.
+- Hakt ein Teil einer Runde (Marktübersicht, Stimme, eine Nachricht, die Webseite), läuft der Rest trotzdem; was gehakt hat, steht in `benachrichtigung.json` unter `letzte_teilfehler`.
+- Hat GitHub den Bot länger als 3 Stunden nicht gestartet, schreibt er dir in Telegram „Ich war eine Weile weg“, sobald er wieder läuft.
+- Jeden Morgen kommt der Morgengruß. Kommt bis 12 Uhr keiner, lief der Bot den ganzen Morgen nicht.
+
 ### „Wie läuft's?“ – der Bot erzählt dir die Lage
 
 Im Menü direkt neben **Übersicht** auf **Wie läuft's?** tippen (oder oben auf den Titel **Demo-Trading-Bot**): Der Bot erzählt mit einer echten, menschlich klingenden Stimme, wie das Depot steht, was er hält, wann er verkauft, welcher Wert einem Kauf am nächsten ist und wie viel Luft bis zur Notbremse bleibt. Der gerade gesprochene Satz wird hervorgehoben; auf einen Satz tippen springt dorthin, der runde Knopf stoppt.

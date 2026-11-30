@@ -78,6 +78,7 @@ jobs:
           fi
 
       - uses: actions/upload-pages-artifact@v3
+        if: ${{ hashFiles('public/status.json') != '' }}
         with:
           path: public
 
@@ -88,8 +89,18 @@ jobs:
       name: github-pages
       url: ${{ steps.veroeffentlichen.outputs.page_url }}
     steps:
+      # Die Webseite ist nur Anzeige: Hakt GitHub Pages kurz, gibt es einen zweiten Versuch,
+      # und klappt auch der nicht, kommt sie mit der nächsten Runde (die Kette läuft trotzdem weiter).
       - id: veroeffentlichen
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Kurz warten vor dem zweiten Versuch
+        if: ${{ steps.veroeffentlichen.outcome == 'failure' }}
+        run: sleep 30
+      - id: zweiter_versuch
+        if: ${{ steps.veroeffentlichen.outcome == 'failure' }}
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
 
   # Kette: ca. 10 Minuten nach jeder Runde die nächste starten (auch wenn diese Runde fehlgeschlagen ist).
   # Läuft schon eine Runde oder wartet eine, wartet die neue bzw. ersetzt sie: Es gibt also nie mehrere Ketten.

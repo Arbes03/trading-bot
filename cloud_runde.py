@@ -8,6 +8,7 @@ und legt die Webseite samt Daten im Ordner public/ ab (wird von GitHub Pages ver
 import json
 import os
 import shutil
+import traceback
 from datetime import datetime, timedelta
 
 import benachrichtigung
@@ -44,6 +45,23 @@ def tagesstart_ermitteln(jetzt: datetime) -> float:
     return vor_heute[-1] if vor_heute else config.STARTKAPITAL
 
 
+PAUSE_MELDEN_AB = timedelta(hours=3)  # so lange ohne Prüfrunde: Bescheid geben, sobald es wieder läuft
+
+
+def sicher(name: str, funktion, *argumente, standard=None):
+    """Führt einen Teil der Runde aus. Ein Fehler darin wird protokolliert, hält aber den Rest nicht auf."""
+    try:
+        return funktion(*argumente)
+    except Exception:
+        print(f"FEHLER in {name} (die Runde läuft weiter):")
+        traceback.print_exc()
+        fehler_in_runde.append(name)
+        return standard
+
+
+fehler_in_runde: list[str] = []
+
+
 def main():
     jetzt = datetime.now(ZONE)
     depot = Depot(config.DEPOT_DATEI, config.TRADES_DATEI)
@@ -57,7 +75,7 @@ def main():
 
     # Einmalig in Telegram einrichten: Befehlsliste und Menü-Knopf "📊 Depot" (öffnet die Webseite)
     einrichtung = f"v1 {config.WEBSEITE_URL}"
-    if gemerkt.get("telegram_einrichtung") != einrichtung and telegram_einrichten():
+    if gemerkt.get("telegram_einrichtung") != einrichtung and sicher("Telegram-Einrichtung", telegram_einrichten):
         gemerkt["telegram_einrichtung"] = einrichtung
         print("Telegram eingerichtet: Befehlsliste und Menü-Knopf.")
 
@@ -68,17 +86,28 @@ def main():
             weiter_handeln(depot, melden)
 
     # Deine Befehle aus Telegram (/verkaufen, /weiter, /stand, /hilfe)
-    befehle, gemerkt["telegram_offset"] = telegram_befehle_holen(gemerkt.get("telegram_offset", 0))
+    alter_offset = gemerkt.get("telegram_offset", 0)
+    befehle, gemerkt["telegram_offset"] = sicher("Telegram-Befehle", telegram_befehle_holen, alter_offset,
+                                                 standard=([], alter_offset))
     stand_gewuenscht = False
     for befehl in befehle:
-        stand_gewuenscht |= befehl_ausfuehren(befehl, depot, jetzt, melden)
+        stand_gewuenscht |= bool(sicher(f"Befehl {befehl}", befehl_ausfuehren, befehl, depot, jetzt, melden))
+
+    # Lange Pause (GitHub hat den Bot nicht gestartet)? Dann Bescheid geben, dass es wieder läuft.
+    sicher("Pausen-Meldung", pause_melden, jetzt, gemerkt)
 
     kurse: dict[str, float] = {}
     anzahl = None  # Werte mit aktuellen Kursen in dieser Runde
     # Zur Börsenzeit wird alles geprüft, sonst nur Krypto (läuft rund um die Uhr)
     if boerse_offen(jetzt) or any(config.rund_um_die_uhr(t) for t in config.WATCHLIST):
         motor = aktiver_motor()
-        kurse, meldungen, anzahl = runde(depot, motor, tagesstart_ermitteln(jetzt))
+        try:
+            kurse, meldungen, anzahl = runde(depot, motor, tagesstart_ermitteln(jetzt))
+        except Exception as fehler:
+            traceback.print_exc()
+            fehler_in_runde.append("Prüfrunde")
+            melden(f"Fehler in der Prüfrunde, nächster Versuch in der nächsten Runde: {fehler!r}")
+            kurse, meldungen, anzahl = {}, [], 0
         for m in meldungen:
             melden(m)
         # Kandidaten merken; nachts (nur Krypto) bleiben die Aktien vom letzten Handelstag stehen
@@ -89,22 +118,22 @@ def main():
         # Warnung aufs Handy, wenn zur Börsenzeit die meisten Kurse fehlen (höchstens einmal pro Tag)
         if boerse_offen(jetzt) and uhrzeit(jetzt) >= "09:30" and anzahl < len(config.WATCHLIST) / 2 \
                 and gemerkt.get("kurswarnung") != f"{jetzt:%Y-%m-%d}":
-            senden("⚠️ Kursdaten fehlen", f"Ich habe gerade nur für {anzahl} von {len(config.WATCHLIST)} Werten "
+            sicher("Kurswarnung", senden, "⚠️ Kursdaten fehlen", f"Ich habe gerade nur für {anzahl} von {len(config.WATCHLIST)} Werten "
                    "aktuelle Kurse bekommen (Yahoo antwortet schlecht). Ohne Kurse handle ich diese Werte nicht. "
                    "Ich versuche es in der nächsten Runde wieder.")
             gemerkt["kurswarnung"] = f"{jetzt:%Y-%m-%d}"
         # Bei einem Komplett-Verkauf eine Sammelmeldung statt vieler einzelner
         if any(m.startswith("VERKAUF AUF WUNSCH") for m in meldungen):
-            wunsch_verkauf_melden(depot.trades, depot.gesamtwert(kurse))
+            sicher("Verkaufs-Meldung", wunsch_verkauf_melden, depot.trades, depot.gesamtwert(kurse))
         elif any(m.startswith("NOTBREMSE") for m in meldungen):
-            notbremse_melden(depot.pausiert, depot.gesamtwert(kurse))
+            sicher("Notbremsen-Meldung", notbremse_melden, depot.pausiert, depot.gesamtwert(kurse))
         elif config.NACHRICHT_BEI_TRADES:
             for trade in depot.trades:  # nur die Trades dieser Runde
-                trade_melden(trade, depot.gesamtwert(kurse), depot.gewinnkonto)
+                sicher("Trade-Meldung", trade_melden, trade, depot.gesamtwert(kurse), depot.gewinnkonto)
     else:
         print("Börse geschlossen, keine Prüfrunde.")
 
-    markt, fehler = fuer_alle(marktueberblick, config.WATCHLIST)
+    markt, fehler = sicher("Marktübersicht", fuer_alle, marktueberblick, config.WATCHLIST, standard=({}, {}))
     if fehler:
         print(f"Marktdaten nicht geladen für: {', '.join(fehler)}")
     for ticker in depot.positionen:
@@ -114,7 +143,7 @@ def main():
     with open(PROTOKOLL_DATEI, "w", encoding="utf-8") as f:
         json.dump(protokoll[:PROTOKOLL_MAX], f, ensure_ascii=False, indent=1)
 
-    status = status_bauen(
+    status = sicher("Webseiten-Daten", lambda: status_bauen(
         depot.positionen, depot.bargeld, kurse,
         markt=[markt[t] for t in config.WATCHLIST if t in markt],
         protokoll=protokoll[:PROTOKOLL_MAX],
@@ -129,11 +158,31 @@ def main():
         gewinnkonto=depot.gewinnkonto,
         kandidaten=gemerkt.get("kandidaten"),
         notbremse_grenze=depot.notbremse_grenze(),
-    )
+    ))
+    if status is not None:
+        sicher("Webseite schreiben", webseite_schreiben, status, jetzt)
+        nachrichten_pruefen(status, jetzt, gemerkt, anzahl, stand_gewuenscht)
+
+    # Zur Kontrolle (ohne Zugangsdaten): welche Wege eingerichtet sind, letzte Nachricht, letzter Fehler
+    gemerkt["eingerichtet"] = eingerichtet() or "keine"
+    gemerkt["letzte_runde_iso"] = jetzt.isoformat()
+    if benachrichtigung.letzte_nachricht:
+        gemerkt["letzte_nachricht"] = f"{jetzt:%d.%m. %H:%M}: {benachrichtigung.letzte_nachricht}"
+        if not benachrichtigung.letzter_fehler:
+            gemerkt.pop("letzter_fehler", None)  # alter Fehler ist erledigt, es klappt wieder
+    if benachrichtigung.letzter_fehler:
+        gemerkt["letzter_fehler"] = f"{jetzt:%d.%m. %H:%M}: {benachrichtigung.letzter_fehler}"
+    if fehler_in_runde:
+        gemerkt["letzte_teilfehler"] = f"{jetzt:%d.%m. %H:%M}: {', '.join(fehler_in_runde)}"
+    with open(config.BENACHRICHTIGUNG_DATEI, "w", encoding="utf-8") as f:
+        json.dump(gemerkt, f)
+
+
+def webseite_schreiben(status: dict, jetzt: datetime):
     os.makedirs(AUSGABE_ORDNER, exist_ok=True)
     # „Wie läuft's?“ mit echter Stimme. Klappt das nicht, liest die Webseite mit der Gerätestimme vor.
-    anfaenge = lagebericht.sprachdatei_erzeugen(status["lagebericht"]["saetze"],
-                                                os.path.join(AUSGABE_ORDNER, "lage.mp3"))
+    anfaenge = sicher("Sprachdatei", lagebericht.sprachdatei_erzeugen, status["lagebericht"]["saetze"],
+                      os.path.join(AUSGABE_ORDNER, "lage.mp3"))
     if anfaenge is not None:
         status["lagebericht"].update(audio=f"lage.mp3?v={int(jetzt.timestamp())}", anfaenge=anfaenge)
         print("Sprachdatei für „Wie läuft's?“ erzeugt.")
@@ -142,29 +191,38 @@ def main():
     shutil.copy(os.path.join("web", "index.html"), os.path.join(AUSGABE_ORDNER, "index.html"))
     print(f"Webseiten-Daten geschrieben: {AUSGABE_ORDNER}/status.json")
 
+
+def nachrichten_pruefen(status: dict, jetzt: datetime, gemerkt: dict, anzahl: int | None, stand_gewuenscht: bool):
+    """Alle geplanten Nachrichten. Jede ist für sich abgesichert: hakt eine, kommen die anderen trotzdem."""
     if stand_gewuenscht:
-        stand_melden(status, f"{jetzt:%Y-%m-%d}")
+        sicher("Stand-Nachricht", stand_melden, status, f"{jetzt:%Y-%m-%d}")
     wege = eingerichtet()
     print(f"Handy-Nachrichten eingerichtet: {wege or 'keine'}")
     # Einmalig, sobald ein Nachrichtenweg neu eingerichtet ist: Willkommens-Nachricht als Test
-    if wege and gemerkt.get("willkommen") != wege and willkommen_melden(status, wege):
+    if wege and gemerkt.get("willkommen") != wege and sicher("Willkommen", willkommen_melden, status, wege):
         gemerkt["willkommen"] = wege
         print(f"Willkommens-Nachricht gesendet ({wege}).")
     if config.NACHRICHT_TAGESABSCHLUSS:
-        tagesabschluss_pruefen(jetzt, status, gemerkt)
-    zwischenstand_pruefen(jetzt, status, gemerkt)
-    morgengruss_pruefen(jetzt, status, gemerkt, anzahl)
-    wochenbericht_pruefen(jetzt, status, gemerkt)
-    # Zur Kontrolle (ohne Zugangsdaten): welche Wege eingerichtet sind, letzte Nachricht, letzter Fehler
-    gemerkt["eingerichtet"] = wege or "keine"
-    if benachrichtigung.letzte_nachricht:
-        gemerkt["letzte_nachricht"] = f"{jetzt:%d.%m. %H:%M}: {benachrichtigung.letzte_nachricht}"
-        if not benachrichtigung.letzter_fehler:
-            gemerkt.pop("letzter_fehler", None)  # alter Fehler ist erledigt, es klappt wieder
-    if benachrichtigung.letzter_fehler:
-        gemerkt["letzter_fehler"] = f"{jetzt:%d.%m. %H:%M}: {benachrichtigung.letzter_fehler}"
-    with open(config.BENACHRICHTIGUNG_DATEI, "w", encoding="utf-8") as f:
-        json.dump(gemerkt, f)
+        sicher("Tagesabschluss", tagesabschluss_pruefen, jetzt, status, gemerkt)
+    sicher("Zwischenstand", zwischenstand_pruefen, jetzt, status, gemerkt)
+    sicher("Morgengruß", morgengruss_pruefen, jetzt, status, gemerkt, anzahl)
+    sicher("Wochenbericht", wochenbericht_pruefen, jetzt, status, gemerkt)
+
+
+def pause_melden(jetzt: datetime, gemerkt: dict):
+    """War der Bot länger nicht aktiv (GitHub hat ihn nicht gestartet), kurz Bescheid geben."""
+    letzte = gemerkt.get("letzte_runde_iso")
+    if not letzte or not eingerichtet():
+        return
+    pause = jetzt - datetime.fromisoformat(letzte)
+    if pause < PAUSE_MELDEN_AB:
+        return
+    stunden = pause.total_seconds() / 3600
+    senden("⚠️ Ich war eine Weile weg",
+           f"GitHub hat mich {stunden:.0f} Stunden lang nicht gestartet (letzte Prüfung "
+           f"{datetime.fromisoformat(letzte):%d.%m. %H:%M} Uhr). In der Zeit habe ich nichts gekauft oder verkauft.\n"
+           "Jetzt laufe ich wieder und prüfe wie gewohnt.")
+    print(f"Pausen-Meldung gesendet ({stunden:.1f} Std.).")
 
 
 BEFEHLE_VERKAUFEN = {"/verkaufen", "verkaufen", "alles verkaufen", "/raus", "raus"}
