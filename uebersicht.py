@@ -17,7 +17,7 @@ def status_bauen(positionen_roh: dict, bargeld: float, kurse: dict, markt: list,
                  cloud: bool = False, pausiert: dict | None = None,
                  verkauf_angefordert: str | None = None, gewinnkonto: float = 0.0,
                  letzte_runde_iso: str | None = None, kandidaten: dict | None = None,
-                 notbremse_grenze: float | None = None) -> dict:
+                 notbremse_grenze: float | None = None, schatten: dict | None = None) -> dict:
     positionen = []
     for ticker, pos in positionen_roh.items():
         kurs = kurse.get(ticker) or pos["einstandskurs"]
@@ -86,7 +86,8 @@ def status_bauen(positionen_roh: dict, bargeld: float, kurse: dict, markt: list,
             "realisiert_heute": realisiert_heute,
         },
         "markt": markt,
-        "kandidaten": kandidaten or {},  # {"zeit": ..., "liste": [...]}: wer als Nächstes gekauft werden könnte
+        "kandidaten": kandidaten or {},
+        "schatten": schatten,  # Live-Vergleich der Motoren (nur Cloud)  # {"zeit": ..., "liste": [...]}: wer als Nächstes gekauft werden könnte
         "trades": list(reversed(trades[-100:])),
         "verkaeufe": verkaeufe_auswerten(trades),
         "tage": tagesergebnisse(verlauf, heute, depotwert),

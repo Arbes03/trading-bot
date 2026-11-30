@@ -53,6 +53,14 @@ Gut zu wissen: GitHub startet geplante Läufe oft stark verspätet (teils nur al
 - Hat GitHub den Bot länger als 3 Stunden nicht gestartet, schreibt er dir in Telegram „Ich war eine Weile weg“, sobald er wieder läuft.
 - Jeden Morgen kommt der Morgengruß. Kommt bis 12 Uhr keiner, lief der Bot den ganzen Morgen nicht.
 
+### Live-Vergleich (Schatten-Depots)
+
+Im Menü **Live-Vergleich**: Jeder Motor (Vorsichtig, Offensiv, Turbo, Schnell) handelt in der Cloud live mit einem eigenen,
+unsichtbaren 500-€-Spielgeld-Depot mit, mit denselben Kursen und Gebühren, aber ohne Notbremse. Dazu ein Depot, das am Start
+einfach den MSCI World kauft und liegen lässt. Die Rangliste und der Verlauf zeigen, welcher Motor in der Wirklichkeit am
+meisten bringt. Aussagekräftig erst nach 2–3 Wochen. Die Schatten-Depots schicken keine Nachrichten und liegen im Ordner
+`schatten/` (zum Neustart des Vergleichs den Ordner bei GitHub löschen).
+
 ### „Wie läuft's?“ – der Bot erzählt dir die Lage
 
 Im Menü direkt neben **Übersicht** auf **Wie läuft's?** tippen (oder oben auf den Titel **Demo-Trading-Bot**): Der Bot erzählt mit einer echten, menschlich klingenden Stimme, wie das Depot steht, was er hält, wann er verkauft, welcher Wert einem Kauf am nächsten ist und wie viel Luft bis zur Notbremse bleibt. Der gerade gesprochene Satz wird hervorgehoben; auf einen Satz tippen springt dorthin, der runde Knopf stoppt.

@@ -24,7 +24,8 @@ def boerse_offen(jetzt: datetime) -> bool:
     return jetzt.weekday() < 5 and config.BOERSE_AUF <= uhrzeit(jetzt) < config.BOERSE_ZU
 
 
-def runde(depot: Depot, motor: Motor, tagesstart: float, sperre=None) -> tuple[dict, list[str], int]:
+def runde(depot: Depot, motor: Motor, tagesstart: float, sperre=None, *, verlauf_datei: str | None = None,
+          kandidaten_merken: bool = True) -> tuple[dict, list[str], int]:
     """Eine Prüfrunde: Kurse laden, handeln, speichern.
 
     Gibt (aktuelle Kurse, Meldungen, Anzahl Werte mit aktuellen Daten) zurück.
@@ -40,7 +41,8 @@ def runde(depot: Depot, motor: Motor, tagesstart: float, sperre=None) -> tuple[d
     daten = {t: k for t, k in geladen.items() if t in handelbar
              and len(k) >= motor.aufwaermen + 2 and jetzt - k[-1]["zeit"] <= max_alter}
 
-    letzte_kandidaten[:] = kandidaten_bestimmen(daten, depot.positionen, motor)
+    if kandidaten_merken:
+        letzte_kandidaten[:] = kandidaten_bestimmen(daten, depot.positionen, motor)
 
     # Laden dauert, gehandelt wird erst danach unter der Sperre
     with sperre or nullcontext():
@@ -67,7 +69,7 @@ def runde(depot: Depot, motor: Motor, tagesstart: float, sperre=None) -> tuple[d
         # Nur eintragen, wenn alle gehaltenen Werte einen Kurs haben. Sonst würde die Verlaufskurve
         # bei einem Yahoo-Ausfall falsche Zacken zeigen (Bewertung zum Kaufpreis).
         if all(t in geladen and geladen[t] for t in depot.positionen):
-            verlauf_eintragen(config.VERLAUF_DATEI, jetzt, depot.gesamtwert(kurse), halten)
+            verlauf_eintragen(verlauf_datei or config.VERLAUF_DATEI, jetzt, depot.gesamtwert(kurse), halten)
     return kurse, meldungen, len(daten)
 
 

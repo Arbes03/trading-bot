@@ -12,7 +12,9 @@ import traceback
 from datetime import datetime, timedelta
 
 import benachrichtigung
+import daten
 import lagebericht
+import schatten
 import config
 from benachrichtigung import (eingerichtet, morgengruss_melden, notbremse_melden, senden, stand_melden, tagesabschluss_melden, wochenbericht_melden,
                               telegram_befehle_holen, telegram_einrichten, trade_melden, willkommen_melden,
@@ -64,6 +66,7 @@ fehler_in_runde: list[str] = []
 
 def main():
     jetzt = datetime.now(ZONE)
+    daten.zwischenspeicher = {}  # Kurse nur einmal pro Runde laden, auch für die Schatten-Depots
     depot = Depot(config.DEPOT_DATEI, config.TRADES_DATEI)
     protokoll = protokoll_laden()
 
@@ -136,6 +139,9 @@ def main():
     markt, fehler = sicher("Marktübersicht", fuer_alle, marktueberblick, config.WATCHLIST, standard=({}, {}))
     if fehler:
         print(f"Marktdaten nicht geladen für: {', '.join(fehler)}")
+    # Schatten-Depots: jeder Motor handelt unsichtbar mit eigenem Spielgeld mit (nutzt die schon geladenen Kurse)
+    if boerse_offen(jetzt) or any(config.rund_um_die_uhr(t) for t in config.WATCHLIST):
+        sicher("Schatten-Depots", schatten.runde_fuer_alle, jetzt)
     for ticker in depot.positionen:
         if ticker not in kurse and ticker in markt:
             kurse[ticker] = markt[ticker]["kurs"]
@@ -158,6 +164,7 @@ def main():
         gewinnkonto=depot.gewinnkonto,
         kandidaten=gemerkt.get("kandidaten"),
         notbremse_grenze=depot.notbremse_grenze(),
+        schatten=sicher("Schatten-Übersicht", schatten.uebersicht),
     ))
     if status is not None:
         sicher("Webseite schreiben", webseite_schreiben, status, jetzt)

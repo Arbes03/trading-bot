@@ -68,6 +68,7 @@ jobs:
           done
           # Freigabe-Datei nach dem Aufheben der Notbremse wieder entfernen
           git add -A notbremse_aufheben.txt 2>/dev/null || true
+          git add -A schatten 2>/dev/null || true # Schatten-Depots (Live-Vergleich der Motoren)
           if ! git diff --cached --quiet; then
             git commit -m "Bot-Runde $(date -u '+%Y-%m-%d %H:%M') UTC"
             # Falls inzwischen jemand anderes etwas hochgeladen hat: neuesten Stand holen, dann erneut versuchen

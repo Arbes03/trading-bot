@@ -23,10 +23,17 @@ ZONE = ZoneInfo(config.ZEITZONE)
 VERSUCHE = 3             # so oft wird ein Kurs neu angefragt, wenn Yahoo nicht antwortet
 GLEICHZEITIG = 4         # so viele Anfragen gleichzeitig (mehr blockt Yahoo öfter ab)
 
+# Rohkerzen je (Wert, Zeitraum, Kerzenlänge). Die Cloud-Runde schaltet das ein (= {}), damit die
+# Schatten-Depots dieselben Kurse nutzen, statt sie erneut bei Yahoo zu holen. Lokal bleibt es aus.
+zwischenspeicher: dict | None = None
+
 
 def kurse_laden(ticker: str, zeitraum: str, motor: Motor) -> list[dict]:
     """Lädt die Kerzen eines Werts. Bei Netzwerkfehlern wird es bis zu VERSUCHE-mal versucht,
     abwechselnd über zwei Yahoo-Server und mit wachsender Pause."""
+    schluessel = (ticker, zeitraum, motor.intervall)
+    if zwischenspeicher is not None and schluessel in zwischenspeicher:
+        return indikatoren_berechnen([dict(k) for k in zwischenspeicher[schluessel]], motor)
     for versuch in range(VERSUCHE):
         url = URL.format(ticker=ticker, zeitraum=zeitraum, intervall=motor.intervall)
         if versuch % 2:
@@ -48,6 +55,8 @@ def kurse_laden(ticker: str, zeitraum: str, motor: Motor) -> list[dict]:
     schlusskurse = ergebnis[0]["indicators"]["quote"][0]["close"]
     kerzen = [{"zeit": datetime.fromtimestamp(t, ZONE), "close": c}
               for t, c in zip(zeiten, schlusskurse) if c is not None]
+    if zwischenspeicher is not None:
+        zwischenspeicher[schluessel] = [dict(k) for k in kerzen]
     return indikatoren_berechnen(kerzen, motor)
 
 

@@ -24,6 +24,7 @@ class Depot:
         self.verkauf_angefordert: str | None = None  # "alles verkaufen" gewünscht, wird bei offener Börse ausgeführt
         self.vergleich_start: dict | None = None  # Kurs des Vergleichs-ETF beim Start ("einfach halten")
         self.notbremse_basis: float | None = None  # Depotwert bei der letzten Freigabe (sonst zählt das Startkapital)
+        self.notbremse_aus = False                 # Schatten-Depots: ohne Notbremse
         if datei and os.path.exists(datei):
             with open(datei, encoding="utf-8") as f:
                 daten = json.load(f)
@@ -51,7 +52,7 @@ class Depot:
     def notbremse_grenze(self) -> float | None:
         """Unter diesem Depotwert verkauft die Notbremse alles: 5 % unter dem Startkapital bzw. unter dem
         Wert bei der letzten Freigabe, aber nie tiefer als die Untergrenze."""
-        if not config.NOTBREMSE_AB:
+        if not config.NOTBREMSE_AB or self.notbremse_aus:
             return None
         grenze = (self.notbremse_basis or config.STARTKAPITAL) * (1 - config.NOTBREMSE_AB)
         return max(grenze, self.notbremse_boden() or 0)

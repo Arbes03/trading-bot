@@ -235,6 +235,10 @@
   @media (max-width: 860px) { .zwei { grid-template-columns: 1fr; } }
 
   .tabelle-wrap { overflow-x: auto; }
+  @media (max-width: 600px) { /* Live-Vergleich aufs Handy: nur Platz, Motor, Depot, Ergebnis */
+    #sv-tabelle th:nth-child(n+5), #sv-tabelle td:nth-child(n+5) { display: none; }
+    #sv-tabelle td { white-space: normal; padding: 8px 6px; }
+  }
   table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
   th { text-align: left; font-weight: 600; font-size: 12px; color: var(--text-secondary); padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
   td { padding: 8px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
@@ -389,6 +393,9 @@
     <button role="tab" data-ansicht="gewinne" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M15.5 9.5a6 6 0 1 1-6 6"/><path d="M9 6v6M7 8h3a1 1 0 0 1 0 2H8a1 1 0 0 0 0 2h3"/></svg>
       Gewinne</button>
+    <button role="tab" data-ansicht="vergleich" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+      Live-Vergleich</button>
     <button role="tab" data-ansicht="backtest" aria-selected="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
       Backtest</button>
@@ -566,6 +573,22 @@
   </section>
 
   <!-- BACKTEST -->
+  <!-- LIVE-VERGLEICH (Schatten-Depots) -->
+  <section class="ansicht" id="vergleich" hidden>
+    <div class="karte">
+      <h2>Live-Vergleich: Welcher Motor verdient wirklich?</h2>
+      <p class="hinweis" id="sv-hinweis">Jeder Motor handelt live mit einem eigenen, unsichtbaren 500-€-Spielgeld-Depot mit:
+        gleiche Kurse, gleiche Gebühren, aber ohne Notbremse. Dazu ein Depot, das einfach den MSCI World kauft und liegen lässt.</p>
+      <div class="tabelle-wrap" id="sv-tabelle"><p class="hinweis">Noch keine Daten. Die Schatten-Depots starten mit der nächsten Prüfrunde der Cloud-Version.</p></div>
+    </div>
+    <div class="karte" id="sv-chart-karte" hidden>
+      <h2>Verlauf seit dem Start</h2>
+      <div class="legende" id="sv-legende"></div>
+      <div class="chart" id="chart-schatten"></div>
+      <p class="hinweis" id="sv-stand"></p>
+    </div>
+  </section>
+
   <section class="ansicht" id="backtest" hidden>
     <div class="karte">
       <h2>Backtest: Wie hätte der Bot in der Vergangenheit abgeschnitten?</h2>
@@ -844,6 +867,7 @@ async function statusLaden() {
 
   ergebnisZeigen(s);
   lageZeigen(s);
+  schattenZeigen(s);
   const nb = s.notbremse || {};
   $("notbremse").hidden = !nb.aktiv && !nb.verkauf_angefordert;
   $("notbremse-titel").textContent = nb.verkauf_angefordert
@@ -1448,6 +1472,44 @@ if (telegramApp && telegramApp.initData) {
   try { telegramApp.setHeaderColor("#070b14"); telegramApp.setBackgroundColor("#070b14"); } catch (e) {}
 }
 try { const a = localStorage.getItem("ansicht"); if (a && $(a)) zeigeAnsicht(a); } catch (e) {}
+
+// ---------- Live-Vergleich (Schatten-Depots) ----------
+const SCHATTEN_FARBEN = ["--series-1", "--series-2", "--series-3", "--series-4", "--series-5"];
+function schattenZeigen(s) {
+  const sv = s.schatten;
+  if (!sv || !sv.depots || !sv.depots.length) return;
+  const aktiv = s.einstellungen.motor.name;
+  const tage = Math.max(0, (Date.now() - Date.parse(sv.seit.replace(" ", "T"))) / 86400000);
+  $("sv-hinweis").innerHTML = `Seit <strong>${esc(zeitKurz(sv.seit))}</strong> handelt jeder Motor live mit einem eigenen, unsichtbaren
+    ${eur.format(s.startkapital)}-Spielgeld-Depot mit: gleiche Kurse, gleiche Gebühren, aber ohne Notbremse. Dazu ein Depot, das einfach
+    den MSCI World kauft und liegen lässt.` + (tage < 14 ? ` <strong>Erst nach 2–3 Wochen aussagekräftig</strong>, vorher entscheidet oft Zufall.` : "");
+  const farbe = {};
+  sv.depots.forEach((d, i) => (farbe[d.name] = SCHATTEN_FARBEN[i % SCHATTEN_FARBEN.length]));
+  $("sv-tabelle").innerHTML = `<table><thead><tr><th>Platz</th><th>Motor</th><th class="zahl">Depot</th><th class="zahl">seit Start</th>
+    <th class="zahl">Trades</th><th>hält gerade</th></tr></thead><tbody>` +
+    sv.depots.map((d, i) => `<tr><td>${["🥇", "🥈", "🥉"][i] || i + 1}</td>
+      <td><span class="muster" style="background:var(${farbe[d.name]});display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px"></span><strong>${esc(d.titel)}</strong>${d.name === aktiv ? ` <span class="badge">fährt gerade</span>` : ""}</td>
+      <td class="zahl">${eur.format(d.wert)}</td>
+      <td class="zahl">${tendenz(d.gesamt, vorzeichen(d.gesamt))}<br><span style="color:var(--text-muted);font-size:12px">${prozent.format(d.prozent)}</span></td>
+      <td class="zahl">${d.name === "halten" ? "1" : `${d.trades}${d.verkaeufe ? `<br><span style="color:var(--text-muted);font-size:12px">${d.gewinn_trades} von ${d.verkaeufe} mit Gewinn</span>` : ""}`}</td>
+      <td style="white-space:normal">${d.positionen.length ? esc(d.positionen.join(", ")) : "<span style='color:var(--text-muted)'>nur Bargeld</span>"}</td></tr>`).join("") +
+    `</tbody></table>`;
+
+  const v = sv.verlauf || [];
+  $("sv-chart-karte").hidden = v.length < 2;
+  if (v.length < 2) return;
+  $("sv-legende").innerHTML = sv.depots.map((d) => `<span><span class="muster" style="background:var(${farbe[d.name]})"></span>${esc(d.titel)}</span>`).join("");
+  $("sv-stand").textContent = `Stand ${zeitKurz(sv.stand)} · Die Linie bei ${eur.format(s.startkapital)} ist das Startkapital.`;
+  linienChart("chart-schatten", {
+    zeiten: v.map((p) => p.zeit),
+    serien: sv.depots.map((d) => {
+      let letzter = s.startkapital; // Lücken (Wert fehlte in einer Runde) mit dem letzten Wert füllen
+      return { name: d.titel, kurz: d.titel.split(" (")[0], farbe: farbe[d.name],
+               werte: v.map((p) => (p[d.name] != null ? (letzter = p[d.name]) : letzter)) };
+    }),
+    referenz: s.startkapital,
+  });
+}
 
 // ---------- „Wie läuft's?“: Lagebericht mit Stimme ----------
 // Text und Sprachdatei erzeugt der Bot bei jeder Prüfung (lagebericht.py) mit einer Microsoft-Neural-Stimme.
