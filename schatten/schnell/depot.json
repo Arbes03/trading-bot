@@ -21,7 +21,7 @@
     "BAYN.DE": {
       "stueck": 1.874353,
       "einstandskurs": 53.11327347373963,
-      "hoechstkurs": 53.13999938964844,
+      "hoechstkurs": 53.15999984741211,
       "kaufzeit": "2026-11-30 12:37:24.726521+01:00",
       "kosten": 100.5530234753243,
       "motor": "schnell"
@@ -29,7 +29,7 @@
     "CBK.DE": {
       "stueck": 3.075043,
       "einstandskurs": 32.13803356838227,
-      "hoechstkurs": 32.13803356838227,
+      "hoechstkurs": 32.20000076293945,
       "kaufzeit": "2026-11-30 12:59:43.732596+01:00",
       "kosten": 99.82583515821892,
       "motor": "schnell"
