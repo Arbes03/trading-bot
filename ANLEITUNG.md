@@ -45,7 +45,7 @@ Kosten: 0 €. Du brauchst nur ein kostenloses GitHub-Konto.
 - Motor wechseln: Datei `motor.txt` → z. B. `turbo`, `vorsichtig` oder `schnell` hineinschreiben
 - Von vorn anfangen: Dateien `trades.csv`, `verlauf.csv`, `protokoll.json` löschen und in `depot.json` den Inhalt durch `{"bargeld": 10000.0, "positionen": {}}` ersetzen
 
-Gut zu wissen: GitHub startet geplante Läufe oft verspätet, meist kommt eine Prüfung etwa jede Stunde. Für diesen Bot ist das egal.
+Gut zu wissen: GitHub startet geplante Läufe oft stark verspätet (teils nur alle 6–10 Stunden). Deshalb startet jeder Lauf nach etwa 10 Minuten Pause den nächsten selbst, so prüft der Bot etwa alle 15 Minuten. Der Zeitplan springt nur ein, falls diese Kette einmal abreißt.
 
 ### „Wie läuft's?“ – der Bot erzählt dir die Lage
 
