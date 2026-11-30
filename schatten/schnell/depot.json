@@ -1,0 +1,34 @@
+{
+  "bargeld": 298.205025207133,
+  "gewinnkonto": 0.0,
+  "positionen": {
+    "ADS.DE": {
+      "stueck": 0.581081,
+      "einstandskurs": 172.09301555252077,
+      "hoechstkurs": 172.09301555252077,
+      "kaufzeit": "2026-11-30 12:26:14.709910+01:00",
+      "kosten": 100.99998157027431,
+      "motor": "schnell"
+    },
+    "BAS.DE": {
+      "stueck": 1.9733,
+      "einstandskurs": 50.57264137363434,
+      "hoechstkurs": 50.57264137363434,
+      "kaufzeit": "2026-11-30 12:26:14.709910+01:00",
+      "kosten": 100.79499322259265,
+      "motor": "schnell"
+    }
+  },
+  "letzte_verkaeufe": {},
+  "kaeufe_heute": {
+    "tag": "2026-11-30",
+    "anzahl": 2
+  },
+  "pausiert": null,
+  "verkauf_angefordert": null,
+  "vergleich_start": {
+    "kurs": 128.38999938964844,
+    "zeit": "2026-11-30 12:26"
+  },
+  "notbremse_basis": null
+}
