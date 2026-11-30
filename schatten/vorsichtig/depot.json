@@ -1,11 +1,20 @@
 {
-  "bargeld": 500.0,
+  "bargeld": 399.00004220167364,
   "gewinnkonto": 0.0,
-  "positionen": {},
+  "positionen": {
+    "HNR1.DE": {
+      "stueck": 0.33707,
+      "einstandskurs": 296.6741561050415,
+      "hoechstkurs": 296.6741561050415,
+      "kaufzeit": "2026-11-30 13:43:31.899229+01:00",
+      "kosten": 100.99995779832634,
+      "motor": "vorsichtig"
+    }
+  },
   "letzte_verkaeufe": {},
   "kaeufe_heute": {
-    "tag": "",
-    "anzahl": 0
+    "tag": "2026-11-30",
+    "anzahl": 1
   },
   "pausiert": null,
   "verkauf_angefordert": null,
