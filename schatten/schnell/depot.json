@@ -1,5 +1,5 @@
 {
-  "bargeld": 98.71763387552471,
+  "bargeld": 0.00026713964969360404,
   "gewinnkonto": 0.0,
   "positionen": {
     "BAS.DE": {
@@ -33,6 +33,14 @@
       "kaufzeit": "2026-11-30 12:59:43.732596+01:00",
       "kosten": 95.04040508387632,
       "motor": "schnell"
+    },
+    "APC.DE": {
+      "stueck": 0.297391,
+      "einstandskurs": 328.582125,
+      "hoechstkurs": 328.582125,
+      "kaufzeit": "2026-11-30 14:50:00.445975+01:00",
+      "kosten": 98.71736673587502,
+      "motor": "schnell"
     }
   },
   "letzte_verkaeufe": {
@@ -41,7 +49,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-11-30",
-    "anzahl": 6
+    "anzahl": 7
   },
   "pausiert": null,
   "verkauf_angefordert": null,
