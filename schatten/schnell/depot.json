@@ -1,5 +1,5 @@
 {
-  "bargeld": 298.205025207133,
+  "bargeld": 97.30404654503714,
   "gewinnkonto": 0.0,
   "positionen": {
     "ADS.DE": {
@@ -17,12 +17,28 @@
       "kaufzeit": "2026-11-30 12:26:14.709910+01:00",
       "kosten": 100.79499322259265,
       "motor": "schnell"
+    },
+    "BAYN.DE": {
+      "stueck": 1.874353,
+      "einstandskurs": 53.11327347373963,
+      "hoechstkurs": 53.11327347373963,
+      "kaufzeit": "2026-11-30 12:37:24.726521+01:00",
+      "kosten": 100.5530234753243,
+      "motor": "schnell"
+    },
+    "NVD.DE": {
+      "stueck": 0.721825,
+      "einstandskurs": 137.6344061050415,
+      "hoechstkurs": 137.6344061050415,
+      "kaufzeit": "2026-11-30 12:37:24.726521+01:00",
+      "kosten": 100.34795518677159,
+      "motor": "schnell"
     }
   },
   "letzte_verkaeufe": {},
   "kaeufe_heute": {
     "tag": "2026-11-30",
-    "anzahl": 2
+    "anzahl": 4
   },
   "pausiert": null,
   "verkauf_angefordert": null,
