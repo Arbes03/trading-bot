@@ -1,11 +1,11 @@
 {
-  "bargeld": 8.160797936795916e-05,
+  "bargeld": 7.298130374522316e-05,
   "gewinnkonto": 0.0,
   "positionen": {
     "BAS.DE": {
       "stueck": 1.9733,
       "einstandskurs": 50.57264137363434,
-      "hoechstkurs": 50.709999084472656,
+      "hoechstkurs": 50.7599983215332,
       "kaufzeit": "2026-11-30 12:26:14.709910+01:00",
       "kosten": 100.79499322259265,
       "motor": "schnell"
@@ -34,23 +34,24 @@
       "kosten": 95.04040508387632,
       "motor": "schnell"
     },
-    "SXRT.DE": {
-      "stueck": 0.39975,
-      "einstandskurs": 239.20978139495853,
-      "hoechstkurs": 239.20978139495853,
-      "kaufzeit": "2026-11-30 16:18:12.148126+01:00",
-      "kosten": 96.62411011263467,
+    "HEN3.DE": {
+      "stueck": 1.049764,
+      "einstandskurs": 89.10227183151245,
+      "hoechstkurs": 89.10227183151245,
+      "kaufzeit": "2026-11-30 16:29:28.606825+01:00",
+      "kosten": 94.53635728693583,
       "motor": "schnell"
     }
   },
   "letzte_verkaeufe": {
     "NVD.DE": "2026-11-30 12:59:43.732596+01:00",
     "ADS.DE": "2026-11-30 14:38:55.373160+01:00",
-    "APC.DE": "2026-11-30 16:18:12.148126+01:00"
+    "APC.DE": "2026-11-30 16:18:12.148126+01:00",
+    "SXRT.DE": "2026-11-30 16:29:28.606825+01:00"
   },
   "kaeufe_heute": {
     "tag": "2026-11-30",
-    "anzahl": 8
+    "anzahl": 9
   },
   "pausiert": null,
   "verkauf_angefordert": null,
