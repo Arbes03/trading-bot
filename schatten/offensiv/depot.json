@@ -13,7 +13,7 @@
     "VOW3.DE": {
       "stueck": 2.406655,
       "einstandskurs": 68.41710152626038,
-      "hoechstkurs": 68.5,
+      "hoechstkurs": 68.66000366210938,
       "kaufzeit": "2026-11-30 12:26:14.594921+01:00",
       "kosten": 165.6563594736822,
       "motor": "offensiv"
@@ -21,7 +21,7 @@
     "BMW.DE": {
       "stueck": 2.824479,
       "einstandskurs": 58.174539847373964,
-      "hoechstkurs": 58.20000076293945,
+      "hoechstkurs": 58.380001068115234,
       "kaufzeit": "2026-11-30 12:26:14.594921+01:00",
       "kosten": 165.312766133571,
       "motor": "offensiv"
