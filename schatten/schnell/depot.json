@@ -13,7 +13,7 @@
     "BAS.DE": {
       "stueck": 1.9733,
       "einstandskurs": 50.57264137363434,
-      "hoechstkurs": 50.66999816894531,
+      "hoechstkurs": 50.689998626708984,
       "kaufzeit": "2026-11-30 12:26:14.709910+01:00",
       "kosten": 100.79499322259265,
       "motor": "schnell"
@@ -29,7 +29,7 @@
     "CBK.DE": {
       "stueck": 3.075043,
       "einstandskurs": 32.13803356838227,
-      "hoechstkurs": 32.349998474121094,
+      "hoechstkurs": 32.380001068115234,
       "kaufzeit": "2026-11-30 12:59:43.732596+01:00",
       "kosten": 99.82583515821892,
       "motor": "schnell"
