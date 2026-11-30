@@ -13,7 +13,7 @@
     "BAS.DE": {
       "stueck": 1.9733,
       "einstandskurs": 50.57264137363434,
-      "hoechstkurs": 50.58000183105469,
+      "hoechstkurs": 50.599998474121094,
       "kaufzeit": "2026-11-30 12:26:14.709910+01:00",
       "kosten": 100.79499322259265,
       "motor": "schnell"
@@ -21,7 +21,7 @@
     "BAYN.DE": {
       "stueck": 1.874353,
       "einstandskurs": 53.11327347373963,
-      "hoechstkurs": 53.119998931884766,
+      "hoechstkurs": 53.13999938964844,
       "kaufzeit": "2026-11-30 12:37:24.726521+01:00",
       "kosten": 100.5530234753243,
       "motor": "schnell"
