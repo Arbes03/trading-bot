@@ -5,7 +5,7 @@
     "FB2A.DE": {
       "stueck": 0.16444,
       "einstandskurs": 581.445312789917,
-      "hoechstkurs": 584.2999877929688,
+      "hoechstkurs": 586.5,
       "kaufzeit": "2026-12-01 09:37:10.853312+01:00",
       "kosten": 96.61286723517395,
       "motor": "schnell"
@@ -29,7 +29,7 @@
     "AMD.DE": {
       "stueck": 0.230643,
       "einstandskurs": 398.79968721008305,
-      "hoechstkurs": 399.5,
+      "hoechstkurs": 401.1499938964844,
       "kaufzeit": "2026-12-01 10:32:53.753963+01:00",
       "kosten": 92.98035625719518,
       "motor": "schnell"
