@@ -21,7 +21,7 @@
     "ZAL.DE": {
       "stueck": 3.25503,
       "einstandskurs": 28.757187500000004,
-      "hoechstkurs": 28.757187500000004,
+      "hoechstkurs": 28.790000915527344,
       "kaufzeit": "2026-12-01 15:09:03.353417+01:00",
       "kosten": 94.60550802812502,
       "motor": "schnell"
@@ -29,7 +29,7 @@
     "RHM.DE": {
       "stueck": 0.120834,
       "einstandskurs": 770.1925000000001,
-      "hoechstkurs": 770.1925000000001,
+      "hoechstkurs": 770.4000244140625,
       "kaufzeit": "2026-12-01 15:20:15.914613+01:00",
       "kosten": 94.06544054500002,
       "motor": "schnell"

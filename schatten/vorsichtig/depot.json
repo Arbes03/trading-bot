@@ -1,5 +1,5 @@
 {
-  "bargeld": 298.178103686626,
+  "bargeld": 197.39712458278387,
   "gewinnkonto": 0.0,
   "positionen": {
     "HNR1.DE": {
@@ -17,12 +17,20 @@
       "kaufzeit": "2026-12-01 10:21:50.287662+01:00",
       "kosten": 100.82193851504765,
       "motor": "vorsichtig"
+    },
+    "QIA.DE": {
+      "stueck": 2.207969,
+      "einstandskurs": 45.191295305252076,
+      "hoechstkurs": 45.191295305252076,
+      "kaufzeit": "2026-12-01 15:31:18.145216+01:00",
+      "kosten": 100.78097910384211,
+      "motor": "vorsichtig"
     }
   },
   "letzte_verkaeufe": {},
   "kaeufe_heute": {
     "tag": "2026-12-01",
-    "anzahl": 1
+    "anzahl": 2
   },
   "pausiert": null,
   "verkauf_angefordert": null,
