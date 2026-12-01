@@ -29,7 +29,7 @@
     "AMD.DE": {
       "stueck": 0.230643,
       "einstandskurs": 398.79968721008305,
-      "hoechstkurs": 404.0,
+      "hoechstkurs": 404.25,
       "kaufzeit": "2026-12-01 10:32:53.753963+01:00",
       "kosten": 92.98035625719518,
       "motor": "schnell"
@@ -37,7 +37,7 @@
     "BAS.DE": {
       "stueck": 1.832978,
       "einstandskurs": 50.64265856838227,
-      "hoechstkurs": 50.64265856838227,
+      "hoechstkurs": 50.65999984741211,
       "kaufzeit": "2026-12-01 12:33:56.191766+01:00",
       "kosten": 93.82687901735619,
       "motor": "schnell"
