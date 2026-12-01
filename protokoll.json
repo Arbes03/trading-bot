@@ -1,5 +1,9 @@
 [
  {
+  "zeit": "01.12. 15:42",
+  "text": "Prüfrunde fertig (Turbo (1 Rakete)): Depot 479.59 EUR, Kurse für 70/70 Werte"
+ },
+ {
   "zeit": "01.12. 15:31",
   "text": "Prüfrunde fertig (Turbo (1 Rakete)): Depot 479.19 EUR, Kurse für 70/70 Werte"
  },
@@ -794,9 +798,5 @@
  {
   "zeit": "23.11. 10:12",
   "text": "Prüfrunde fertig (Turbo (1 Rakete)): Depot 472.35 EUR, Kurse für 70/70 Werte"
- },
- {
-  "zeit": "23.11. 08:55",
-  "text": "Prüfrunde fertig (Turbo (1 Rakete)): Depot 470.68 EUR, Kurse für 4/70 Werte"
  }
 ]
