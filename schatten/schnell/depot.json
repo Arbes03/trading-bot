@@ -1,5 +1,5 @@
 {
-  "bargeld": 92.9804795726321,
+  "bargeld": 0.00012331543692312152,
   "gewinnkonto": 0.0,
   "positionen": {
     "FB2A.DE": {
@@ -13,7 +13,7 @@
     "CON.DE": {
       "stueck": 1.341842,
       "einstandskurs": 71.09777183151246,
-      "hoechstkurs": 71.13999938964844,
+      "hoechstkurs": 71.22000122070312,
       "kaufzeit": "2026-12-01 09:59:15.340686+01:00",
       "kosten": 96.40197634994034,
       "motor": "schnell"
@@ -33,6 +33,14 @@
       "kaufzeit": "2026-12-01 10:10:18.378906+01:00",
       "kosten": 95.87420491891137,
       "motor": "schnell"
+    },
+    "AMD.DE": {
+      "stueck": 0.230643,
+      "einstandskurs": 398.79968721008305,
+      "hoechstkurs": 398.79968721008305,
+      "kaufzeit": "2026-12-01 10:32:53.753963+01:00",
+      "kosten": 92.98035625719518,
+      "motor": "schnell"
     }
   },
   "letzte_verkaeufe": {
@@ -48,7 +56,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-01",
-    "anzahl": 4
+    "anzahl": 5
   },
   "pausiert": null,
   "verkauf_angefordert": null,
