@@ -1,5 +1,9 @@
 [
  {
+  "zeit": "01.12. 20:32",
+  "text": "Prüfrunde fertig (Turbo (1 Rakete)): Depot 479.49 EUR, Kurse für 4/70 Werte"
+ },
+ {
   "zeit": "01.12. 20:20",
   "text": "Prüfrunde fertig (Turbo (1 Rakete)): Depot 479.49 EUR, Kurse für 4/70 Werte"
  },
@@ -794,9 +798,5 @@
  {
   "zeit": "24.11. 11:49",
   "text": "Prüfrunde fertig (Turbo (1 Rakete)): Depot 467.90 EUR, Kurse für 70/70 Werte"
- },
- {
-  "zeit": "24.11. 11:49",
-  "text": "VERKAUF 386.966 x XRP zu 0.85 EUR | -4.60 EUR | Trailing-Stop (-0.76%)"
  }
 ]
