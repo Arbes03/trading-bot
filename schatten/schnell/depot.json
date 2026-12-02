@@ -1,5 +1,5 @@
 {
-  "bargeld": 181.11952184404322,
+  "bargeld": 88.9351184299415,
   "gewinnkonto": 0.7798684298260525,
   "positionen": {
     "CON.DE": {
@@ -25,6 +25,14 @@
       "kaufzeit": "2026-12-02 10:16:25.864070+01:00",
       "kosten": 92.37457093325001,
       "motor": "schnell"
+    },
+    "G24.DE": {
+      "stueck": 1.107002,
+      "einstandskurs": 82.37058597373964,
+      "hoechstkurs": 82.37058597373964,
+      "kaufzeit": "2026-12-02 11:11:19.646595+01:00",
+      "kosten": 92.18440341410172,
+      "motor": "schnell"
     }
   },
   "letzte_verkaeufe": {
@@ -48,7 +56,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-02",
-    "anzahl": 3
+    "anzahl": 4
   },
   "pausiert": null,
   "verkauf_angefordert": null,
