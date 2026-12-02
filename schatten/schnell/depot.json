@@ -21,7 +21,7 @@
     "UT8.DE": {
       "stueck": 1.509946,
       "einstandskurs": 60.515125000000005,
-      "hoechstkurs": 60.900001525878906,
+      "hoechstkurs": 61.04999923706055,
       "kaufzeit": "2026-12-02 10:16:25.864070+01:00",
       "kosten": 92.37457093325001,
       "motor": "schnell"
@@ -37,7 +37,7 @@
     "MRK.DE": {
       "stueck": 0.57422,
       "einstandskurs": 153.13828110504153,
-      "hoechstkurs": 153.4499969482422,
+      "hoechstkurs": 153.75,
       "kaufzeit": "2026-12-02 11:22:33.635569+01:00",
       "kosten": 88.93506377613694,
       "motor": "schnell"
