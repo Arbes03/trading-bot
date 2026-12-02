@@ -5,7 +5,7 @@
     "DHL.DE": {
       "stueck": 1.54395,
       "einstandskurs": 59.31482423686982,
-      "hoechstkurs": 59.68000030517578,
+      "hoechstkurs": 59.70000076293945,
       "kaufzeit": "2026-12-02 10:16:25.864070+01:00",
       "kosten": 92.57912288051516,
       "motor": "schnell"
@@ -13,7 +13,7 @@
     "UT8.DE": {
       "stueck": 1.509946,
       "einstandskurs": 60.515125000000005,
-      "hoechstkurs": 61.16999816894531,
+      "hoechstkurs": 61.220001220703125,
       "kaufzeit": "2026-12-02 10:16:25.864070+01:00",
       "kosten": 92.37457093325001,
       "motor": "schnell"
@@ -21,7 +21,7 @@
     "MRK.DE": {
       "stueck": 0.57422,
       "einstandskurs": 153.13828110504153,
-      "hoechstkurs": 155.10000610351562,
+      "hoechstkurs": 155.1999969482422,
       "kaufzeit": "2026-12-02 11:22:33.635569+01:00",
       "kosten": 88.93506377613694,
       "motor": "schnell"
@@ -29,7 +29,7 @@
     "HNR1.DE": {
       "stueck": 0.309689,
       "einstandskurs": 294.273562210083,
-      "hoechstkurs": 294.273562210083,
+      "hoechstkurs": 294.3999938964844,
       "kaufzeit": "2026-12-02 15:49:17.097530+01:00",
       "kosten": 92.13328520727839,
       "motor": "schnell"
