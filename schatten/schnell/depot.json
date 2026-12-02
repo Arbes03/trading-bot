@@ -5,7 +5,7 @@
     "DHL.DE": {
       "stueck": 1.54395,
       "einstandskurs": 59.31482423686982,
-      "hoechstkurs": 59.58000183105469,
+      "hoechstkurs": 59.68000030517578,
       "kaufzeit": "2026-12-02 10:16:25.864070+01:00",
       "kosten": 92.57912288051516,
       "motor": "schnell"
@@ -21,7 +21,7 @@
     "MRK.DE": {
       "stueck": 0.57422,
       "einstandskurs": 153.13828110504153,
-      "hoechstkurs": 154.75,
+      "hoechstkurs": 155.10000610351562,
       "kaufzeit": "2026-12-02 11:22:33.635569+01:00",
       "kosten": 88.93506377613694,
       "motor": "schnell"
