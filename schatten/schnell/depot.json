@@ -1,11 +1,11 @@
 {
-  "bargeld": 90.63722543769134,
+  "bargeld": 0.00028950908522062946,
   "gewinnkonto": 0.7798684298260525,
   "positionen": {
     "DHL.DE": {
       "stueck": 1.54395,
       "einstandskurs": 59.31482423686982,
-      "hoechstkurs": 59.540000915527344,
+      "hoechstkurs": 59.58000183105469,
       "kaufzeit": "2026-12-02 10:16:25.864070+01:00",
       "kosten": 92.57912288051516,
       "motor": "schnell"
@@ -13,7 +13,7 @@
     "UT8.DE": {
       "stueck": 1.509946,
       "einstandskurs": 60.515125000000005,
-      "hoechstkurs": 61.04999923706055,
+      "hoechstkurs": 61.16999816894531,
       "kaufzeit": "2026-12-02 10:16:25.864070+01:00",
       "kosten": 92.37457093325001,
       "motor": "schnell"
@@ -21,7 +21,7 @@
     "MRK.DE": {
       "stueck": 0.57422,
       "einstandskurs": 153.13828110504153,
-      "hoechstkurs": 154.64999389648438,
+      "hoechstkurs": 154.75,
       "kaufzeit": "2026-12-02 11:22:33.635569+01:00",
       "kosten": 88.93506377613694,
       "motor": "schnell"
@@ -32,6 +32,14 @@
       "hoechstkurs": 294.273562210083,
       "kaufzeit": "2026-12-02 15:49:17.097530+01:00",
       "kosten": 92.13328520727839,
+      "motor": "schnell"
+    },
+    "DB1.DE": {
+      "stueck": 0.27926,
+      "einstandskurs": 320.9802188949585,
+      "hoechstkurs": 320.9802188949585,
+      "kaufzeit": "2026-12-02 16:00:37.200018+01:00",
+      "kosten": 90.63693592860612,
       "motor": "schnell"
     }
   },
@@ -57,7 +65,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-02",
-    "anzahl": 6
+    "anzahl": 7
   },
   "pausiert": null,
   "verkauf_angefordert": null,
