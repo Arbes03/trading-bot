@@ -5,7 +5,7 @@
     "CON.DE": {
       "stueck": 1.288558,
       "einstandskurs": 71.21779694747926,
-      "hoechstkurs": 71.66000366210938,
+      "hoechstkurs": 71.77999877929688,
       "kaufzeit": "2026-12-02 10:05:29.331022+01:00",
       "kosten": 92.76826199904998,
       "motor": "schnell"
@@ -13,7 +13,7 @@
     "DHL.DE": {
       "stueck": 1.54395,
       "einstandskurs": 59.31482423686982,
-      "hoechstkurs": 59.439998626708984,
+      "hoechstkurs": 59.540000915527344,
       "kaufzeit": "2026-12-02 10:16:25.864070+01:00",
       "kosten": 92.57912288051516,
       "motor": "schnell"
@@ -37,7 +37,7 @@
     "MRK.DE": {
       "stueck": 0.57422,
       "einstandskurs": 153.13828110504153,
-      "hoechstkurs": 153.13828110504153,
+      "hoechstkurs": 153.25,
       "kaufzeit": "2026-12-02 11:22:33.635569+01:00",
       "kosten": 88.93506377613694,
       "motor": "schnell"
