@@ -1,5 +1,5 @@
 {
-  "bargeld": 0.0005092382068596635,
+  "bargeld": 0.0001143436824975197,
   "gewinnkonto": 0.0,
   "positionen": {
     "PTX.DE": {
@@ -18,21 +18,22 @@
       "kosten": 165.312766133571,
       "motor": "offensiv"
     },
-    "MTE.DE": {
-      "stueck": 0.244697,
-      "einstandskurs": 659.664875,
-      "hoechstkurs": 659.664875,
-      "kaufzeit": "2026-12-02 09:32:34.509383+01:00",
-      "kosten": 162.418015917875,
+    "1YD.DE": {
+      "stueck": 0.516191,
+      "einstandskurs": 308.7271563949585,
+      "hoechstkurs": 308.7271563949585,
+      "kaufzeit": "2026-12-02 09:43:49.662577+01:00",
+      "kosten": 160.36217958667,
       "motor": "offensiv"
     }
   },
   "letzte_verkaeufe": {
-    "VOW3.DE": "2026-12-02 09:21:30.742247+01:00"
+    "VOW3.DE": "2026-12-02 09:21:30.742247+01:00",
+    "MTE.DE": "2026-12-02 09:43:49.662577+01:00"
   },
   "kaeufe_heute": {
     "tag": "2026-12-02",
-    "anzahl": 1
+    "anzahl": 2
   },
   "pausiert": null,
   "verkauf_angefordert": null,
