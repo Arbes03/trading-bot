@@ -29,7 +29,7 @@
     "G24.DE": {
       "stueck": 1.107002,
       "einstandskurs": 82.37058597373964,
-      "hoechstkurs": 83.1500015258789,
+      "hoechstkurs": 83.30000305175781,
       "kaufzeit": "2026-12-02 11:11:19.646595+01:00",
       "kosten": 92.18440341410172,
       "motor": "schnell"
@@ -37,7 +37,7 @@
     "MRK.DE": {
       "stueck": 0.57422,
       "einstandskurs": 153.13828110504153,
-      "hoechstkurs": 153.25,
+      "hoechstkurs": 153.35000610351562,
       "kaufzeit": "2026-12-02 11:22:33.635569+01:00",
       "kosten": 88.93506377613694,
       "motor": "schnell"
