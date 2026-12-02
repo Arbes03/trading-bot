@@ -1,13 +1,29 @@
 {
-  "bargeld": 366.0732156578084,
+  "bargeld": 181.11952184404322,
   "gewinnkonto": 0.7798684298260525,
   "positionen": {
     "CON.DE": {
       "stueck": 1.288558,
       "einstandskurs": 71.21779694747926,
-      "hoechstkurs": 71.21779694747926,
+      "hoechstkurs": 71.26000213623047,
       "kaufzeit": "2026-12-02 10:05:29.331022+01:00",
       "kosten": 92.76826199904998,
+      "motor": "schnell"
+    },
+    "DHL.DE": {
+      "stueck": 1.54395,
+      "einstandskurs": 59.31482423686982,
+      "hoechstkurs": 59.31482423686982,
+      "kaufzeit": "2026-12-02 10:16:25.864070+01:00",
+      "kosten": 92.57912288051516,
+      "motor": "schnell"
+    },
+    "UT8.DE": {
+      "stueck": 1.509946,
+      "einstandskurs": 60.515125000000005,
+      "hoechstkurs": 60.515125000000005,
+      "kaufzeit": "2026-12-02 10:16:25.864070+01:00",
+      "kosten": 92.37457093325001,
       "motor": "schnell"
     }
   },
@@ -32,7 +48,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-02",
-    "anzahl": 1
+    "anzahl": 3
   },
   "pausiert": null,
   "verkauf_angefordert": null,
