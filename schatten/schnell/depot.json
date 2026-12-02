@@ -21,7 +21,7 @@
     "MRK.DE": {
       "stueck": 0.57422,
       "einstandskurs": 153.13828110504153,
-      "hoechstkurs": 155.4499969482422,
+      "hoechstkurs": 155.60000610351562,
       "kaufzeit": "2026-12-02 11:22:33.635569+01:00",
       "kosten": 88.93506377613694,
       "motor": "schnell"
@@ -37,7 +37,7 @@
     "DB1.DE": {
       "stueck": 0.27926,
       "einstandskurs": 320.9802188949585,
-      "hoechstkurs": 322.6000061035156,
+      "hoechstkurs": 322.79998779296875,
       "kaufzeit": "2026-12-02 16:00:37.200018+01:00",
       "kosten": 90.63693592860612,
       "motor": "schnell"
