@@ -21,7 +21,7 @@
     "UT8.DE": {
       "stueck": 1.509946,
       "einstandskurs": 60.515125000000005,
-      "hoechstkurs": 60.515125000000005,
+      "hoechstkurs": 60.900001525878906,
       "kaufzeit": "2026-12-02 10:16:25.864070+01:00",
       "kosten": 92.37457093325001,
       "motor": "schnell"
@@ -29,7 +29,7 @@
     "G24.DE": {
       "stueck": 1.107002,
       "einstandskurs": 82.37058597373964,
-      "hoechstkurs": 83.30000305175781,
+      "hoechstkurs": 83.4000015258789,
       "kaufzeit": "2026-12-02 11:11:19.646595+01:00",
       "kosten": 92.18440341410172,
       "motor": "schnell"
