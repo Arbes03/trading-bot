@@ -1,7 +1,16 @@
 {
-  "bargeld": 458.8414776568584,
+  "bargeld": 366.0732156578084,
   "gewinnkonto": 0.7798684298260525,
-  "positionen": {},
+  "positionen": {
+    "CON.DE": {
+      "stueck": 1.288558,
+      "einstandskurs": 71.21779694747926,
+      "hoechstkurs": 71.21779694747926,
+      "kaufzeit": "2026-12-02 10:05:29.331022+01:00",
+      "kosten": 92.76826199904998,
+      "motor": "schnell"
+    }
+  },
   "letzte_verkaeufe": {
     "NVD.DE": "2026-12-01 15:42:31.509650+01:00",
     "ADS.DE": "2026-11-30 14:38:55.373160+01:00",
@@ -22,8 +31,8 @@
     "FB2A.DE": "2026-12-01 17:22:16.731518+01:00"
   },
   "kaeufe_heute": {
-    "tag": "2026-12-01",
-    "anzahl": 10
+    "tag": "2026-12-02",
+    "anzahl": 1
   },
   "pausiert": null,
   "verkauf_angefordert": null,
