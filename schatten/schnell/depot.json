@@ -13,7 +13,7 @@
     "ADS.DE": {
       "stueck": 0.523043,
       "einstandskurs": 171.99298444747927,
-      "hoechstkurs": 172.14999389648438,
+      "hoechstkurs": 172.5,
       "kaufzeit": "2026-12-03 09:44:07.137345+01:00",
       "kosten": 90.95972656436291,
       "motor": "schnell"
