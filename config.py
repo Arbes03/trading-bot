@@ -287,7 +287,12 @@ VERLAUF_DATEI = "verlauf.csv"
 # Automatische Motorwahl: Jeden Montag schaut der Bot in den Live-Vergleich (Schatten-Depots). Hat ein anderer Motor
 # in den letzten AUTO_MOTOR_TAGE Tagen mindestens AUTO_MOTOR_VORSPRUNG mehr verdient als der aktuelle (und liegt im Plus),
 # wechselt der echte Bot auf ihn und meldet sich in Telegram. False = aus, du wählst den Motor selbst.
-AUTO_MOTORWAHL = True
+AUTO_MOTORWAHL = False
+# Aus nach dem Rückblick-Test (03.12.2026, 04.03.2024-30.11.2026, Stundenkerzen, ohne Notbremse, 5 € je Wechsel):
+# Turbo fest -2 %, Vorsichtig fest -83 %, Offensiv fest -59 %, MSCI World halten +44 %. Die Montags-Wahl zwischen den
+# Motoren lag in allen 9 Einstellungen (7/14/28 Tage, 0/2/5 % Vorsprung) unter Turbo fest (bestenfalls -6 %),
+# weil sie nach Glückssträhnen auf schwächere Motoren wechselt. Wieder einschalten, wenn der Live-Vergleich
+# über Wochen klar etwas anderes zeigt (z. B. ein News-Motor dauerhaft vorne).
 AUTO_MOTOR_TAGE = 14
 AUTO_MOTOR_VORSPRUNG = 0.02     # 2 Prozentpunkte Vorsprung, damit er nicht wegen Zufall hin und her wechselt
 MOTOR_DATEI = "motor.txt"  # merkt sich den auf der Webseite gewählten Motor

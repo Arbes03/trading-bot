@@ -69,6 +69,10 @@ dir eine Telegram-Nachricht mit der Rangliste. So fährt der Bot immer mit dem M
 besten läuft. Ausschalten: `AUTO_MOTORWAHL = False` in `config.py`. Die ersten Entscheidungen sind möglich, sobald die
 Schatten-Depots 14 Tage laufen (ab 14.12.2026). Ein Wechsel kostet Gebühren, deshalb der Mindest-Vorsprung.
 
+**Zurzeit ausgeschaltet:** Im Rückblick-Test über fast 3 Jahre hätte die Montags-Wahl weniger gebracht als einfach immer
+Turbo (bestenfalls −6 % statt −2 %), weil sie nach Glückssträhnen auf schwächere Motoren wechselt. Der Live-Vergleich
+läuft weiter; zeigt er über Wochen klar einen besseren Motor, wird die Wahl wieder eingeschaltet.
+
 ### Keine Käufe kurz vor Quartalszahlen (Finnhub)
 
 Vor Quartalszahlen springen Aktien über Nacht oft stark. Der Bot kauft deshalb keine Aktie, deren Zahlen in den nächsten
