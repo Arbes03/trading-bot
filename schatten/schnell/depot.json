@@ -1,5 +1,5 @@
 {
-  "bargeld": 177.95385068697857,
+  "bargeld": 2.589273273656545e-05,
   "gewinnkonto": 0.7798684298260525,
   "positionen": {
     "1YD.DE": {
@@ -13,7 +13,7 @@
     "ADS.DE": {
       "stueck": 0.523043,
       "einstandskurs": 171.99298444747927,
-      "hoechstkurs": 171.99298444747927,
+      "hoechstkurs": 172.14999389648438,
       "kaufzeit": "2026-12-03 09:44:07.137345+01:00",
       "kosten": 90.95972656436291,
       "motor": "schnell"
@@ -21,9 +21,25 @@
     "ZAL.DE": {
       "stueck": 3.076204,
       "einstandskurs": 29.17729257631302,
-      "hoechstkurs": 29.17729257631302,
+      "hoechstkurs": 29.350000381469727,
       "kaufzeit": "2026-12-03 09:44:07.137345+01:00",
       "kosten": 90.75530413242443,
+      "motor": "schnell"
+    },
+    "QIA.DE": {
+      "stueck": 1.981438,
+      "einstandskurs": 45.2613125,
+      "hoechstkurs": 45.2613125,
+      "kaufzeit": "2026-12-03 09:55:11.847682+01:00",
+      "kosten": 90.682484517375,
+      "motor": "schnell"
+    },
+    "SHL.DE": {
+      "stueck": 1.987322,
+      "einstandskurs": 43.41085152626038,
+      "hoechstkurs": 43.41085152626038,
+      "kaufzeit": "2026-12-03 09:55:11.847682+01:00",
+      "kosten": 87.27134027687083,
       "motor": "schnell"
     }
   },
@@ -53,7 +69,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-03",
-    "anzahl": 3
+    "anzahl": 5
   },
   "pausiert": null,
   "verkauf_angefordert": null,
