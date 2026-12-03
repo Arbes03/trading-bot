@@ -1,5 +1,5 @@
 {
-  "bargeld": 86.27209873159566,
+  "bargeld": 1.852461068097e-05,
   "gewinnkonto": 0.7798684298260525,
   "positionen": {
     "ZAL.DE": {
@@ -33,6 +33,14 @@
       "kaufzeit": "2026-12-03 13:24:17.962859+01:00",
       "kosten": 87.31236057361713,
       "motor": "schnell"
+    },
+    "BMW.DE": {
+      "stueck": 1.49931,
+      "einstandskurs": 56.87421561050415,
+      "hoechstkurs": 56.87421561050415,
+      "kaufzeit": "2026-12-03 13:46:11.846202+01:00",
+      "kosten": 86.27208020698498,
+      "motor": "schnell"
     }
   },
   "letzte_verkaeufe": {
@@ -64,7 +72,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-03",
-    "anzahl": 8
+    "anzahl": 9
   },
   "pausiert": null,
   "verkauf_angefordert": null,
