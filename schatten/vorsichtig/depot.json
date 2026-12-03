@@ -1,5 +1,5 @@
 {
-  "bargeld": 194.7241423827839,
+  "bargeld": 94.91608611216478,
   "gewinnkonto": 0.0,
   "positionen": {
     "BAYN.DE": {
@@ -25,13 +25,21 @@
       "kaufzeit": "2026-12-02 12:17:35.379870+01:00",
       "kosten": 100.07281608999999,
       "motor": "vorsichtig"
+    },
+    "SHL.DE": {
+      "stueck": 2.278214,
+      "einstandskurs": 43.37084061050415,
+      "hoechstkurs": 43.37084061050415,
+      "kaufzeit": "2026-12-03 13:24:17.765582+01:00",
+      "kosten": 99.80805627061912,
+      "motor": "vorsichtig"
     }
   },
   "letzte_verkaeufe": {
     "HNR1.DE": "2026-12-02 10:16:25.654766+01:00"
   },
   "kaeufe_heute": {
-    "tag": "2026-12-02",
+    "tag": "2026-12-03",
     "anzahl": 1
   },
   "pausiert": null,
