@@ -1,0 +1,17 @@
+{
+  "bargeld": 500.0,
+  "gewinnkonto": 0.0,
+  "positionen": {},
+  "letzte_verkaeufe": {},
+  "kaeufe_heute": {
+    "tag": "",
+    "anzahl": 0
+  },
+  "pausiert": null,
+  "verkauf_angefordert": null,
+  "vergleich_start": {
+    "kurs": 130.96499633789062,
+    "zeit": "2026-12-03 20:49"
+  },
+  "notbremse_basis": null
+}
