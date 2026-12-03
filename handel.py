@@ -12,6 +12,8 @@ def uhrzeit(zeit) -> str:
 # Stimmung der Schlagzeilen zu einem Wert (int) oder None, wenn nicht verfügbar. Setzt die Cloud-Runde
 # (nachrichten.py); lokal und im Rückblick-Test bleibt es aus, dann gelten die News-Regeln nicht.
 news_stimmung = None
+# Sperre vor Quartalszahlen: Funktion (ticker, zeit) -> Grund oder None. Setzt die Cloud-Runde (termine.py).
+termin_sperre = None
 
 
 def _stimmung(ticker: str) -> int | None:
@@ -113,6 +115,12 @@ def ticker_pruefen(depot: Depot, motor: Motor, ticker: str, letzte: dict, vorlet
         grund = kauf_signal(letzte, vorletzte, motor)
         if not grund:
             return None
+        if termin_sperre is not None:
+            try:
+                if termin_sperre(ticker, zeit):
+                    return None
+            except Exception as fehler:  # noqa: BLE001
+                print(f"Quartalszahlen-Prüfung für {ticker}: {fehler!r}")
         if motor.news_min is not None and news_stimmung is not None:
             # Nachrichten nur prüfen, wenn auch ein Platz frei ist (spart Abfragen)
             if len(depot.positionen) >= motor.positionen_hoechstens and not motor.tauschen:

@@ -54,6 +54,8 @@ jobs:
           # Settings -> Secrets and variables -> Actions. Was fehlt, wird nicht benutzt.
           # Telegram: TELEGRAM_TOKEN (von @BotFather) und TELEGRAM_CHAT_ID (deine Nutzer-ID).
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          # Termine der Quartalszahlen (kostenloser Schlüssel von finnhub.io). Fehlt er, ist die Sperre aus.
+          FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           CALLMEBOT_TELEFON: ${{ secrets.CALLMEBOT_TELEFON }}
           CALLMEBOT_SCHLUESSEL: ${{ secrets.CALLMEBOT_SCHLUESSEL }}
@@ -63,7 +65,7 @@ jobs:
         run: |
           git config user.name "trading-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for datei in depot.json trades.csv verlauf.csv protokoll.json benachrichtigung.json nachrichten.json; do
+          for datei in depot.json trades.csv verlauf.csv protokoll.json benachrichtigung.json nachrichten.json termine.json; do
             [ -f "$datei" ] && git add "$datei"
           done
           # Freigabe-Datei nach dem Aufheben der Notbremse wieder entfernen

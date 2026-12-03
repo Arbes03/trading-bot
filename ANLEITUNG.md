@@ -61,6 +61,19 @@ einfach den MSCI World kauft und liegen lässt. Die Rangliste und der Verlauf ze
 meisten bringt. Aussagekräftig erst nach 2–3 Wochen. Die Schatten-Depots schicken keine Nachrichten und liegen im Ordner
 `schatten/` (zum Neustart des Vergleichs den Ordner bei GitHub löschen).
 
+### Keine Käufe kurz vor Quartalszahlen (Finnhub)
+
+Vor Quartalszahlen springen Aktien über Nacht oft stark. Der Bot kauft deshalb keine Aktie, deren Zahlen in den nächsten
+2 Tagen kommen (`KEINE_KAEUFE_VOR_ZAHLEN_TAGE` in `config.py`). Die Termine kommen von **finnhub.io** (kostenloser Zugang).
+Einrichten (einmalig, ca. 3 Minuten):
+1. Auf https://finnhub.io/register ein kostenloses Konto anlegen (E-Mail bestätigen).
+2. Im Finnhub-Dashboard den **API Key** kopieren.
+3. Bei GitHub im Projekt: *Settings → Secrets and variables → Actions → New repository secret*,
+   Name `FINNHUB_KEY`, als Wert den Schlüssel einfügen, *Add secret*.
+
+Ab dem nächsten Lauf ist die Sperre aktiv. Ohne Schlüssel ist sie aus, der Bot läuft trotzdem normal.
+Finnhub kennt vor allem US-Kürzel; für DAX-Werte nutzt der Bot die US-Zertifikate (ADR), Krypto und ETFs haben keine Sperre.
+
 ### News-Motoren (öffentliche Schlagzeilen)
 
 Zwei zusätzliche Motoren lesen vor dem Kauf die Schlagzeilen der letzten 2 Tage zu einem Wert (Google News, öffentlich und

@@ -276,6 +276,7 @@ BOERSE_AUF = "09:00"
 BOERSE_ZU = "17:30"
 ALLES_VERKAUFEN_AB = "17:20"  # nur Daytrading-Motor: nichts über Nacht halten
 KEINE_KAEUFE_VOR = "09:30"    # erste halbe Stunde ist oft sehr wild
+KEINE_KAEUFE_VOR_ZAHLEN_TAGE = 2  # keine Aktie kaufen, deren Quartalszahlen in 0-2 Tagen kommen (braucht FINNHUB_KEY)
 KEINE_KAEUFE_AB = None        # z. B. "16:00": danach keine neuen Aktien/ETFs mehr (Kurssprung über Nacht), Krypto weiter.
                               # Getestet mit Turbo (Nov. 2026): 15-17 Uhr waren alle schlechter als ohne, daher aus.
 

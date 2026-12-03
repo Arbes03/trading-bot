@@ -16,6 +16,7 @@ import daten
 import handel
 import lagebericht
 import nachrichten
+import termine
 import schatten
 import config
 from benachrichtigung import (eingerichtet, morgengruss_melden, notbremse_melden, senden, stand_melden, tagesabschluss_melden, wochenbericht_melden,
@@ -71,6 +72,8 @@ def main():
     daten.zwischenspeicher = {}  # Kurse nur einmal pro Runde laden, auch für die Schatten-Depots
     # Öffentliche Schlagzeilen für die News-Motoren (nur wenn ein Motor sie nutzt, zwischengespeichert für 1 Stunde)
     handel.news_stimmung = lambda ticker: nachrichten.stimmung(nachrichten.zu_wert(ticker))
+    # Keine Käufe kurz vor Quartalszahlen (nur mit Finnhub-Schlüssel, sonst aus)
+    handel.termin_sperre = termine.kauf_gesperrt if termine.eingerichtet() else None
     depot = Depot(config.DEPOT_DATEI, config.TRADES_DATEI)
     protokoll = protokoll_laden()
 
