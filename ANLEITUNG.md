@@ -61,6 +61,14 @@ einfach den MSCI World kauft und liegen lässt. Die Rangliste und der Verlauf ze
 meisten bringt. Aussagekräftig erst nach 2–3 Wochen. Die Schatten-Depots schicken keine Nachrichten und liegen im Ordner
 `schatten/` (zum Neustart des Vergleichs den Ordner bei GitHub löschen).
 
+### Automatische Motorwahl
+
+Jeden Montag (erste Runde der Woche) schaut der Bot in den Live-Vergleich: Hat ein anderer Motor in den letzten 14 Tagen
+mindestens 2 Prozentpunkte mehr verdient als der aktuelle und liegt im Plus, wechselt der echte Bot auf ihn und schickt
+dir eine Telegram-Nachricht mit der Rangliste. So fährt der Bot immer mit dem Motor, der gerade in der Wirklichkeit am
+besten läuft. Ausschalten: `AUTO_MOTORWAHL = False` in `config.py`. Die ersten Entscheidungen sind möglich, sobald die
+Schatten-Depots 14 Tage laufen (ab 14.12.2026). Ein Wechsel kostet Gebühren, deshalb der Mindest-Vorsprung.
+
 ### Keine Käufe kurz vor Quartalszahlen (Finnhub)
 
 Vor Quartalszahlen springen Aktien über Nacht oft stark. Der Bot kauft deshalb keine Aktie, deren Zahlen in den nächsten

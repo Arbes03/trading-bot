@@ -27,7 +27,7 @@ from bot import ZONE, boerse_offen, runde
 from handel import uhrzeit
 from daten import fuer_alle, marktueberblick
 from depot import Depot, verlauf_lesen
-from strategie import aktiver_motor
+from strategie import aktiver_motor, motor_waehlen
 from uebersicht import status_bauen
 
 FREIGABE_DATEI = "notbremse_aufheben.txt"
@@ -105,6 +105,8 @@ def main():
 
     # Lange Pause (GitHub hat den Bot nicht gestartet)? Dann Bescheid geben, dass es wieder läuft.
     sicher("Pausen-Meldung", pause_melden, jetzt, gemerkt)
+    # Montags: auf den Motor wechseln, der im Live-Vergleich klar vorne liegt
+    sicher("Motorwahl", motorwahl_pruefen, jetzt, gemerkt, melden)
 
     kurse: dict[str, float] = {}
     anzahl = None  # Werte mit aktuellen Kursen in dieser Runde
@@ -222,6 +224,33 @@ def nachrichten_pruefen(status: dict, jetzt: datetime, gemerkt: dict, anzahl: in
     sicher("Zwischenstand", zwischenstand_pruefen, jetzt, status, gemerkt)
     sicher("Morgengruß", morgengruss_pruefen, jetzt, status, gemerkt, anzahl)
     sicher("Wochenbericht", wochenbericht_pruefen, jetzt, status, gemerkt)
+
+
+def motorwahl_pruefen(jetzt: datetime, gemerkt: dict, melden):
+    """Einmal pro Woche (montags, erste Runde): Liegt ein anderer Motor im Live-Vergleich klar vorne, wechseln."""
+    if not config.AUTO_MOTORWAHL or jetzt.weekday() != 0:
+        return
+    jahr, woche, _ = jetzt.isocalendar()
+    kennung = f"{jahr}-KW{woche:02d}"
+    if gemerkt.get("motorwahl") == kennung:
+        return
+    gemerkt["motorwahl"] = kennung
+    alt = aktiver_motor()
+    wahl = schatten.bester_motor(alt.name, jetzt)
+    if not wahl:
+        print("Motorwahl: aktueller Motor bleibt (kein anderer klar besser oder zu wenig Daten).")
+        return
+    neu, r = wahl
+    motor_waehlen(neu)
+    titel_neu = config.MOTOREN[neu]["titel"]
+    rangliste = "\n".join(f"• {config.MOTOREN[n]['titel']}: {r[n] * 100:+.1f} %".replace(".", ",")
+                          for n in sorted(r, key=r.get, reverse=True))
+    melden(f"Motorwechsel: {alt.titel} -> {titel_neu} (Live-Vergleich der letzten {config.AUTO_MOTOR_TAGE} Tage)")
+    senden(f"🔄 Neuer Motor: {titel_neu}",
+           f"Im Live-Vergleich der letzten {config.AUTO_MOTOR_TAGE} Tage lag {titel_neu} klar vorne, "
+           f"deshalb fahre ich ab jetzt mit ihm statt mit {alt.titel}.\n\n{rangliste}\n\n"
+           "Werte des alten Motors verkaufe ich, sobald sie die Plätze des neuen blockieren. "
+           "Zurückwechseln: in motor.txt bei GitHub den alten Namen eintragen.")
 
 
 def pause_melden(jetzt: datetime, gemerkt: dict):

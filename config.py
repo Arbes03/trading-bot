@@ -284,6 +284,12 @@ KEINE_KAEUFE_AB = None        # z. B. "16:00": danach keine neuen Aktien/ETFs me
 DEPOT_DATEI = "depot.json"
 TRADES_DATEI = "trades.csv"
 VERLAUF_DATEI = "verlauf.csv"
+# Automatische Motorwahl: Jeden Montag schaut der Bot in den Live-Vergleich (Schatten-Depots). Hat ein anderer Motor
+# in den letzten AUTO_MOTOR_TAGE Tagen mindestens AUTO_MOTOR_VORSPRUNG mehr verdient als der aktuelle (und liegt im Plus),
+# wechselt der echte Bot auf ihn und meldet sich in Telegram. False = aus, du wählst den Motor selbst.
+AUTO_MOTORWAHL = True
+AUTO_MOTOR_TAGE = 14
+AUTO_MOTOR_VORSPRUNG = 0.02     # 2 Prozentpunkte Vorsprung, damit er nicht wegen Zufall hin und her wechselt
 MOTOR_DATEI = "motor.txt"  # merkt sich den auf der Webseite gewählten Motor
 
 # --- Webseite ---

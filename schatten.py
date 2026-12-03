@@ -9,7 +9,7 @@ Alles liegt im Ordner schatten/ und wird nur von der Cloud-Runde (cloud_runde.py
 import csv
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import config
 from bot import runde
@@ -100,6 +100,37 @@ def verlauf_schreiben(jetzt: datetime, werte: dict[str, float]):
         if neu:
             w.writeheader()
         w.writerow({"zeit": f"{jetzt:%Y-%m-%d %H:%M}", **{k: f"{v:.2f}" for k, v in werte.items()}})
+
+
+def renditen(tage: int, jetzt: datetime) -> dict[str, float]:
+    """Ergebnis jedes Schatten-Depots in den letzten `tage` Tagen (nur Depots, die schon so lange laufen)."""
+    if not os.path.exists(VERLAUF):
+        return {}
+    with open(VERLAUF, encoding="utf-8") as f:
+        zeilen = list(csv.DictReader(f, delimiter=";"))
+    if not zeilen:
+        return {}
+    grenze = f"{jetzt - timedelta(days=tage):%Y-%m-%d %H:%M}"
+    ergebnis = {}
+    for name in config.MOTOREN:
+        werte = [(z["zeit"], float(z[name])) for z in zeilen if z.get(name)]
+        vorher = [w for z, w in werte if z <= grenze]
+        if vorher and werte:  # es muss einen Wert von vor `tage` Tagen geben
+            ergebnis[name] = werte[-1][1] / vorher[-1] - 1
+    return ergebnis
+
+
+def bester_motor(aktuell: str, jetzt: datetime) -> tuple[str, dict[str, float]] | None:
+    """Der Motor, auf den der echte Bot wechseln sollte, oder None (aktueller ist gut genug / zu wenig Daten)."""
+    r = renditen(config.AUTO_MOTOR_TAGE, jetzt)
+    if len(r) < 2:
+        return None
+    bester = max(r, key=r.get)
+    if bester == aktuell or r[bester] <= 0:
+        return None
+    if r[bester] - r.get(aktuell, float("-inf")) < config.AUTO_MOTOR_VORSPRUNG:
+        return None
+    return bester, r
 
 
 def uebersicht() -> dict | None:
