@@ -76,8 +76,9 @@ Finnhub kennt vor allem US-Kürzel; für DAX-Werte nutzt der Bot die US-Zertifik
 
 ### News-Motoren (öffentliche Schlagzeilen)
 
-Zwei zusätzliche Motoren lesen vor dem Kauf die Schlagzeilen der letzten 2 Tage zu einem Wert (Google News, öffentlich und
-kostenlos) und bewerten sie einfach als positiv oder negativ:
+Zwei zusätzliche Motoren lesen vor dem Kauf die Schlagzeilen der letzten 2 Tage zu einem Wert und bewerten sie einfach als
+positiv oder negativ. Quellen (öffentlich, kostenlos): Google News (Handelsblatt, WELT, onvista, finanzen.net ...),
+Yahoo Finance News (Reuters, Barron's, Seeking Alpha ...) und Yahoos Liste „gerade im Trend“ (Trend + gute Nachrichten = +1):
 - **Turbo + News:** wie Turbo, kauft aber nur bei eher positiven Schlagzeilen und verkauft sofort bei deutlich schlechten.
 - **News-Rakete:** steigt schon ab +3 % statt +5 % ein, aber nur bei klar positiven Schlagzeilen.
 

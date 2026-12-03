@@ -71,7 +71,7 @@ def main():
     jetzt = datetime.now(ZONE)
     daten.zwischenspeicher = {}  # Kurse nur einmal pro Runde laden, auch für die Schatten-Depots
     # Öffentliche Schlagzeilen für die News-Motoren (nur wenn ein Motor sie nutzt, zwischengespeichert für 1 Stunde)
-    handel.news_stimmung = lambda ticker: nachrichten.stimmung(nachrichten.zu_wert(ticker))
+    handel.news_stimmung = nachrichten.stimmung_wert
     # Keine Käufe kurz vor Quartalszahlen (nur mit Finnhub-Schlüssel, sonst aus)
     handel.termin_sperre = termine.kauf_gesperrt if termine.eingerichtet() else None
     depot = Depot(config.DEPOT_DATEI, config.TRADES_DATEI)
