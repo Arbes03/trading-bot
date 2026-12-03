@@ -109,6 +109,38 @@ GRUPPE = {**{t: "Aktie" for t in DAX_AKTIEN}, **{t: "US-Aktie" for t in US_TECH}
           **{t: "Krypto" for t in KRYPTO}, **{t: "Rohstoff" for t in ROHSTOFFE}}
 
 
+# Zusätzliche Werte NUR für den Radar-Motor (Schatten-Depot im Live-Vergleich), nicht für den echten Bot.
+# Im Rückblick-Test (Nov. 2026) machten diese Gruppen Turbo eher schlechter; der Radar-Motor prüft live, ob sich das
+# mit Nachrichten ändert. Gehebelte ETFs bewegen sich doppelt bis dreifach so stark wie ihr Index: sehr riskant.
+RADAR_US = {
+    "ADB.DE": "Adobe", "CIS.DE": "Cisco", "CTO.DE": "Costco", "PEP.DE": "PepsiCo", "ITU.DE": "Intuit",
+    "AP2.DE": "Applied Materials", "TII.DE": "Texas Instruments", "PCE1.DE": "Booking", "KLA.DE": "KLA",
+    "2PP.DE": "PayPal", "45C.DE": "CrowdStrike", "MLB1.DE": "MercadoLibre", "LLY.DE": "Eli Lilly",
+    "CMC.DE": "JPMorgan", "3V64.DE": "Visa", "M4I.DE": "Mastercard", "WMT.DE": "Walmart", "ASME.DE": "ASML",
+    "AMG.DE": "Amgen", "SOBA.DE": "AT&T", "BCO.DE": "Boeing", "UNH.DE": "UnitedHealth",
+}
+RADAR_ETFS = {
+    "VVSM.DE": "VanEck Halbleiter-ETF", "DFEN.DE": "VanEck Rüstungs-ETF", "IQQH.DE": "iShares Saubere Energie",
+    "IS0E.DE": "iShares Goldminen", "QDVE.DE": "iShares S&P 500 IT", "QDVF.DE": "iShares S&P 500 Energie",
+    "URNU.DE": "Global X Uran", "2B76.DE": "iShares Robotik", "XDWF.DE": "Xtrackers Welt-Finanzen",
+    "QDVG.DE": "iShares S&P 500 Gesundheit", "EXV1.DE": "iShares Europa Banken",
+}
+RADAR_ROHSTOFFE = {"4GLD.DE": "Xetra-Gold", "XAD6.DE": "Xtrackers Silber", "XAD3.DE": "Xtrackers Platin"}
+RADAR_HEBEL = {
+    "LQQ.PA": "Nasdaq-100 2x Hebel", "CL2.PA": "MSCI USA 2x Hebel", "DBPD.DE": "DAX 2x Hebel (Xtrackers)",
+    "LVD.PA": "DAX 2x Hebel (Amundi)", "QQQ3.MI": "Nasdaq-100 3x Hebel",
+}
+RADAR_WERTE = {t: n for g in (RADAR_US, RADAR_ETFS, RADAR_ROHSTOFFE, RADAR_HEBEL) for t, n in g.items()
+               if t not in WATCHLIST}
+GRUPPE.update({**{t: "US-Aktie" for t in RADAR_US}, **{t: "ETF" for t in RADAR_ETFS},
+               **{t: "Rohstoff" for t in RADAR_ROHSTOFFE}, **{t: "Hebel-ETF" for t in RADAR_HEBEL}})
+
+
+def name(ticker: str) -> str:
+    """Anzeigename eines Werts, auch für die Radar-Werte."""
+    return WATCHLIST.get(ticker) or RADAR_WERTE.get(ticker) or ROHSTOFFE.get(ticker) or ticker
+
+
 # Vergleich "einfach halten": Was wäre das Startkapital wert, wenn man es am Start in diesen ETF gesteckt hätte?
 VERGLEICH_ETF = "EUNL.DE"  # iShares MSCI World
 
@@ -267,6 +299,17 @@ MOTOREN["news_rakete"] = dict(
     momentum_min=0.03,
     news_min=2,
     news_verkauf=-3,
+)
+MOTOREN["radar"] = dict(
+    MOTOREN["turbo"],
+    titel="Radar (alles)",
+    beschreibung="Sucht in allem, was der Bot kennt, plus 41 weiteren Werten (große US-Aktien, Branchen-ETFs, Gold, "
+                 "Silber, Platin, gehebelte ETFs) den Wert, der in ca. 3 Tagen mind. 4 % gestiegen ist UND gute "
+                 "Nachrichten hat. Verkauft bei deutlich schlechten Nachrichten. Sehr riskant.",
+    momentum_min=0.04,
+    news_min=1,
+    news_verkauf=-3,
+    alle_werte=True,
 )
 RSI_PERIODE = 14
 

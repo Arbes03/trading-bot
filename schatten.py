@@ -161,7 +161,7 @@ def uebersicht() -> dict | None:
             gewinne = [float(t["gewinn"]) for t in trades if t["art"] == "VERKAUF"]
             eintrag.update(titel=config.MOTOREN[name]["titel"], trades=len(trades),
                            gewinn_trades=sum(g > 0 for g in gewinne), verkaeufe=len(gewinne),
-                           positionen=[config.WATCHLIST.get(t, t) for t in depot.positionen],
+                           positionen=[config.name(t) for t in depot.positionen],
                            letzter_trade=trades[-1]["zeit"][:16] if trades else None)
         depots.append(eintrag)
     depots.sort(key=lambda d: -d["wert"])

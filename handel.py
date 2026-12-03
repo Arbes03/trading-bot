@@ -90,7 +90,7 @@ def ticker_pruefen(depot: Depot, motor: Motor, ticker: str, letzte: dict, vorlet
                    kurs: float, zeit, darf_kaufen: bool, depotwert: float,
                    kurse: dict[str, float] | None = None) -> str | None:
     """Prüft eine Aktie und handelt, falls nötig. Gibt eine Meldung zurück, wenn gehandelt wurde."""
-    name = config.WATCHLIST.get(ticker, ticker)
+    name = config.name(ticker)
 
     if ticker in depot.positionen:
         if motor.nichts_ueber_nacht and uhrzeit(zeit) >= config.ALLES_VERKAUFEN_AB:

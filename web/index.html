@@ -29,6 +29,7 @@
     --series-5: #e26a9a;
     --series-6: #9b87f5;
     --series-7: #9aa6b8;
+    --series-8: #d4b483;
     --good: #22c55e;
     --good-glow: rgba(34, 197, 94, 0.28);
     --critical: #f04848;
@@ -58,6 +59,7 @@
     --series-5: #e87ba4;
     --series-6: #7c5ce0;
     --series-7: #64748b;
+    --series-8: #a8864a;
     --good: #0ca30c;
     --good-glow: rgba(12, 163, 12, 0.18);
     --critical: #d03b3b;
@@ -1478,7 +1480,7 @@ if (telegramApp && telegramApp.initData) {
 try { const a = localStorage.getItem("ansicht"); if (a && $(a)) zeigeAnsicht(a); } catch (e) {}
 
 // ---------- Live-Vergleich (Schatten-Depots) ----------
-const SCHATTEN_FARBEN = ["--series-1", "--series-2", "--series-3", "--series-4", "--series-5", "--series-6", "--series-7"];
+const SCHATTEN_FARBEN = ["--series-1", "--series-2", "--series-3", "--series-4", "--series-5", "--series-6", "--series-7", "--series-8"];
 function schattenZeigen(s) {
   const sv = s.schatten;
   if (!sv || !sv.depots || !sv.depots.length) return;

@@ -49,6 +49,7 @@ class Motor:
     # im Rückblick-Test gibt es keine alten Schlagzeilen: dort handelt der Motor ohne diese Regeln.
     news_min: int | None = None        # Kauf nur, wenn die Stimmung der Schlagzeilen mindestens so hoch ist
     news_verkauf: int | None = None    # gehaltenen Wert verkaufen, wenn die Stimmung so tief oder tiefer fällt
+    alle_werte: bool = False           # zusätzlich die Radar-Werte (config.RADAR_WERTE) handeln
 
     @property
     def anteil_pro_position(self) -> float:

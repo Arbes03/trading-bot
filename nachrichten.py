@@ -156,13 +156,13 @@ def im_trend() -> set[str]:
             kuerzel |= {q["symbol"] for q in ergebnis["finance"]["result"][0]["quotes"]}
         except Exception as fehler:  # noqa: BLE001
             print(f"Trend-Liste {land} nicht geladen: {fehler!r}")
-    liste = sorted({rueckwaerts.get(k, k) for k in kuerzel} & set(config.WATCHLIST))
+    liste = sorted({rueckwaerts.get(k, k) for k in kuerzel} & (set(config.WATCHLIST) | set(config.RADAR_WERTE)))
     _speicher["_trend"] = {"geladen": datetime.now(timezone.utc).isoformat(), "liste": liste}
     return set(liste)
 
 
 def suchbegriff(ticker: str) -> tuple[str, str]:
-    name = config.WATCHLIST.get(ticker, ticker).split(" (")[0]
+    name = config.name(ticker).split(" (")[0]
     if config.GRUPPE.get(ticker) == "Krypto":
         return f'"{name}" Kurs', "de"
     return f'"{name}" Aktie', "de"
@@ -174,7 +174,7 @@ def zu_wert(ticker: str) -> list[dict]:
     if eintrag and datetime.now(timezone.utc) - datetime.fromisoformat(eintrag["geladen"]) < GUELTIG:
         return eintrag["liste"]
     suche, sprache = suchbegriff(ticker)
-    name = config.WATCHLIST.get(ticker, ticker).split(" (")[0]
+    name = config.name(ticker).split(" (")[0]
     quellen = [lambda: _google(suche, sprache), lambda: _yahoo(ticker)]
     if config.GRUPPE.get(ticker) in ("US-Aktie", "Krypto"):  # auch englische Schlagzeilen
         quellen.append(lambda: _google(f'"{name}" stock' if config.GRUPPE.get(ticker) == "US-Aktie" else f'"{name}" price', "en"))
@@ -241,7 +241,7 @@ def uebersicht(ticker_liste: list[str]) -> dict:
         except Exception as fehler:  # noqa: BLE001
             print(f"News für {ticker} nicht geladen: {fehler!r}")
             continue
-        werte.append({"ticker": ticker, "name": config.WATCHLIST.get(ticker, ticker),
+        werte.append({"ticker": ticker, "name": config.name(ticker),
                       "stimmung": stimmung(liste), "schlagzeilen": liste})
     try:
         allgemein = markt()

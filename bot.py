@@ -32,7 +32,8 @@ def runde(depot: Depot, motor: Motor, tagesstart: float, sperre=None, *, verlauf
     """
     jetzt = datetime.now(ZONE)
     # Zur Xetra-Zeit alles, sonst nur Krypto. Gehaltene Werte immer laden, damit der Depotwert stimmt.
-    handelbar = [t for t in config.WATCHLIST if boerse_offen(jetzt) or config.rund_um_die_uhr(t)]
+    werte = list(config.WATCHLIST) + (list(config.RADAR_WERTE) if motor.alle_werte else [])
+    handelbar = [t for t in werte if boerse_offen(jetzt) or config.rund_um_die_uhr(t)]
     laden = list(dict.fromkeys(handelbar + list(depot.positionen) + [config.VERGLEICH_ETF]))
     geladen, fehler = fuer_alle(lambda t: kurse_laden(t, motor.zeitraum_live, motor), laden)
     meldungen = [f"Fehler beim Laden von {t}: {f}" for t, f in fehler.items()]

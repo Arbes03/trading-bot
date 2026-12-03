@@ -73,6 +73,15 @@ Schatten-Depots 14 Tage laufen (ab 14.12.2026). Ein Wechsel kostet Gebühren, de
 Turbo (bestenfalls −6 % statt −2 %), weil sie nach Glückssträhnen auf schwächere Motoren wechselt. Der Live-Vergleich
 läuft weiter; zeigt er über Wochen klar einen besseren Motor, wird die Wahl wieder eingeschaltet.
 
+### Radar-Motor (alles)
+
+Ein weiteres Schatten-Depot im Live-Vergleich: Der Radar-Motor sucht in allen 70 Werten plus 41 weiteren (22 große
+US-Aktien, 11 Branchen-ETFs wie Halbleiter, Rüstung, Uran, Gold, Silber, Platin und 5 gehebelte ETFs) den Wert, der
+in ca. 3 Tagen mindestens 4 % gestiegen ist **und** gute Nachrichten hat, und verkauft bei deutlich schlechten
+Nachrichten. Er läuft nur als Schatten-Depot, der echte Bot handelt weiter nur die 70 Werte. Die Zusatzwerte stehen in
+`config.py` unter `RADAR_WERTE`. Achtung: Im Rückblick-Test machten mehr Werte Turbo eher schlechter, und gehebelte
+ETFs sind sehr riskant; der Live-Vergleich zeigt, ob die Nachrichten das ändern.
+
 ### Keine Käufe kurz vor Quartalszahlen (Finnhub)
 
 Vor Quartalszahlen springen Aktien über Nacht oft stark. Der Bot kauft deshalb keine Aktie, deren Zahlen in den nächsten
