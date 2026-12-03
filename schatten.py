@@ -116,7 +116,8 @@ def uebersicht() -> dict | None:
         if not werte:
             continue
         eintrag = {"name": name, "wert": werte[-1], "gesamt": werte[-1] - config.STARTKAPITAL,
-                   "prozent": werte[-1] / config.STARTKAPITAL - 1}
+                   "prozent": werte[-1] / config.STARTKAPITAL - 1,
+                   "seit": next(z["zeit"] for z in zeilen if z.get(name))}
         if name == HALTEN_NAME:
             eintrag.update(titel=f"{config.WATCHLIST.get(config.VERGLEICH_ETF, 'ETF')} halten", trades=1,
                            positionen=[config.WATCHLIST.get(config.VERGLEICH_ETF, config.VERGLEICH_ETF)])

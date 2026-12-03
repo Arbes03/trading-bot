@@ -63,7 +63,7 @@ jobs:
         run: |
           git config user.name "trading-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for datei in depot.json trades.csv verlauf.csv protokoll.json benachrichtigung.json; do
+          for datei in depot.json trades.csv verlauf.csv protokoll.json benachrichtigung.json nachrichten.json; do
             [ -f "$datei" ] && git add "$datei"
           done
           # Freigabe-Datei nach dem Aufheben der Notbremse wieder entfernen

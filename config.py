@@ -248,6 +248,26 @@ MOTOREN = {
         max_kaeufe_pro_tag=999,
     ),
 }
+
+# Motoren mit Nachrichten (öffentliche Schlagzeilen, siehe nachrichten.py). Sie wirken nur live in der Cloud
+# und laufen dort als Schatten-Depots im Live-Vergleich mit; im Rückblick-Test handeln sie wie Turbo bzw. ohne News.
+MOTOREN["turbo_news"] = dict(
+    MOTOREN["turbo"],
+    titel="Turbo + News",
+    beschreibung="Wie Turbo, kauft aber nur, wenn die Schlagzeilen der letzten 2 Tage eher positiv sind, "
+                 "und verkauft sofort bei deutlich schlechten Nachrichten.",
+    news_min=1,
+    news_verkauf=-3,
+)
+MOTOREN["news_rakete"] = dict(
+    MOTOREN["turbo"],
+    titel="News-Rakete",
+    beschreibung="Steigt früher ein als Turbo (schon ab +3 % in ca. 3 Tagen), aber nur bei klar positiven "
+                 "Schlagzeilen. Verkauft bei deutlich schlechten Nachrichten.",
+    momentum_min=0.03,
+    news_min=2,
+    news_verkauf=-3,
+)
 RSI_PERIODE = 14
 
 # --- Handelszeiten Xetra (deutsche Zeit) ---

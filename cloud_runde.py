@@ -13,7 +13,9 @@ from datetime import datetime, timedelta
 
 import benachrichtigung
 import daten
+import handel
 import lagebericht
+import nachrichten
 import schatten
 import config
 from benachrichtigung import (eingerichtet, morgengruss_melden, notbremse_melden, senden, stand_melden, tagesabschluss_melden, wochenbericht_melden,
@@ -67,6 +69,8 @@ fehler_in_runde: list[str] = []
 def main():
     jetzt = datetime.now(ZONE)
     daten.zwischenspeicher = {}  # Kurse nur einmal pro Runde laden, auch für die Schatten-Depots
+    # Öffentliche Schlagzeilen für die News-Motoren (nur wenn ein Motor sie nutzt, zwischengespeichert für 1 Stunde)
+    handel.news_stimmung = lambda ticker: nachrichten.stimmung(nachrichten.zu_wert(ticker))
     depot = Depot(config.DEPOT_DATEI, config.TRADES_DATEI)
     protokoll = protokoll_laden()
 
@@ -179,6 +183,7 @@ def main():
             gemerkt.pop("letzter_fehler", None)  # alter Fehler ist erledigt, es klappt wieder
     if benachrichtigung.letzter_fehler:
         gemerkt["letzter_fehler"] = f"{jetzt:%d.%m. %H:%M}: {benachrichtigung.letzter_fehler}"
+    sicher("News speichern", nachrichten.speichern)
     if fehler_in_runde:
         gemerkt["letzte_teilfehler"] = f"{jetzt:%d.%m. %H:%M}: {', '.join(fehler_in_runde)}"
     with open(config.BENACHRICHTIGUNG_DATEI, "w", encoding="utf-8") as f:

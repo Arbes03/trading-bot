@@ -61,6 +61,18 @@ einfach den MSCI World kauft und liegen lässt. Die Rangliste und der Verlauf ze
 meisten bringt. Aussagekräftig erst nach 2–3 Wochen. Die Schatten-Depots schicken keine Nachrichten und liegen im Ordner
 `schatten/` (zum Neustart des Vergleichs den Ordner bei GitHub löschen).
 
+### News-Motoren (öffentliche Schlagzeilen)
+
+Zwei zusätzliche Motoren lesen vor dem Kauf die Schlagzeilen der letzten 2 Tage zu einem Wert (Google News, öffentlich und
+kostenlos) und bewerten sie einfach als positiv oder negativ:
+- **Turbo + News:** wie Turbo, kauft aber nur bei eher positiven Schlagzeilen und verkauft sofort bei deutlich schlechten.
+- **News-Rakete:** steigt schon ab +3 % statt +5 % ein, aber nur bei klar positiven Schlagzeilen.
+
+Beide laufen als Schatten-Depots im Live-Vergleich mit. Wenn einer nach 2–3 Wochen klar vorne liegt, kann er der echte Motor
+werden (`motor.txt` → `turbo_news` oder `news_rakete`). Es zählen nur öffentlich erschienene Nachrichten: Handeln mit
+geleakten, nicht öffentlichen Informationen wäre Insiderhandel und ist verboten. Im Rückblick-Test wirken die News-Regeln
+nicht (es gibt keine alten Schlagzeilen).
+
 ### „Wie läuft's?“ – der Bot erzählt dir die Lage
 
 Im Menü direkt neben **Übersicht** auf **Wie läuft's?** tippen (oder oben auf den Titel **Demo-Trading-Bot**): Der Bot erzählt mit einer echten, menschlich klingenden Stimme, wie das Depot steht, was er hält, wann er verkauft, welcher Wert einem Kauf am nächsten ist und wie viel Luft bis zur Notbremse bleibt. Der gerade gesprochene Satz wird hervorgehoben; auf einen Satz tippen springt dorthin, der runde Knopf stoppt.

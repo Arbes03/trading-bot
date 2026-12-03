@@ -9,6 +9,21 @@ def uhrzeit(zeit) -> str:
     return zeit.strftime("%H:%M")
 
 
+# Stimmung der Schlagzeilen zu einem Wert (int) oder None, wenn nicht verfügbar. Setzt die Cloud-Runde
+# (nachrichten.py); lokal und im Rückblick-Test bleibt es aus, dann gelten die News-Regeln nicht.
+news_stimmung = None
+
+
+def _stimmung(ticker: str) -> int | None:
+    if news_stimmung is None:
+        return None
+    try:
+        return news_stimmung(ticker)
+    except Exception as fehler:  # noqa: BLE001
+        print(f"News für {ticker}: {fehler!r}")
+        return None
+
+
 def kurz_vor_schluss(ticker: str, zeit) -> bool:
     """Kurz vor Börsenschluss keine neuen Aktien/ETFs: über Nacht kann der Bot nicht reagieren (Krypto läuft weiter)."""
     return bool(config.KEINE_KAEUFE_AB) and not config.rund_um_die_uhr(ticker)         and uhrzeit(zeit) >= config.KEINE_KAEUFE_AB
@@ -84,6 +99,10 @@ def ticker_pruefen(depot: Depot, motor: Motor, ticker: str, letzte: dict, vorlet
             grund = f"Platz frei für Motor {motor.titel}"
         else:
             grund = verkauf_grund(kurs, letzte, vorletzte, depot.positionen[ticker], motor)
+        if not grund and motor.news_verkauf is not None:
+            s = _stimmung(ticker)
+            if s is not None and s <= motor.news_verkauf:
+                grund = f"Schlechte Nachrichten (Stimmung {s:+d})"
         if grund:
             stueck = depot.positionen[ticker]["stueck"]
             gewinn = depot.verkaufen(ticker, kurs, zeit, grund)
@@ -94,6 +113,14 @@ def ticker_pruefen(depot: Depot, motor: Motor, ticker: str, letzte: dict, vorlet
         grund = kauf_signal(letzte, vorletzte, motor)
         if not grund:
             return None
+        if motor.news_min is not None and news_stimmung is not None:
+            # Nachrichten nur prüfen, wenn auch ein Platz frei ist (spart Abfragen)
+            if len(depot.positionen) >= motor.positionen_hoechstens and not motor.tauschen:
+                return None
+            s = _stimmung(ticker)
+            if s is None or s < motor.news_min:
+                return None
+            grund += f", Nachrichten positiv ({s:+d})"
         meldungen = []
         # Alle Plätze voll: schwächste Position tauschen, aber nur wenn sie nach Gebühren im Plus ist
         if motor.tauschen and kurse is not None and len(depot.positionen) >= motor.positionen_hoechstens:

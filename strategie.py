@@ -45,6 +45,10 @@ class Motor:
     pruefung_min_signale: int = 10     # so oft muss das Signal früher schon gekommen sein
     pruefung_min_erwartung: float = 0.02  # durchschnittlicher Anstieg danach mindestens (+2 %)
     pruefung_min_quote: float = 0.55   # Anteil der Fälle, in denen es danach höher stand
+    # Nachrichten (nur öffentliche Schlagzeilen, siehe nachrichten.py). Wirken nur live in der Cloud,
+    # im Rückblick-Test gibt es keine alten Schlagzeilen: dort handelt der Motor ohne diese Regeln.
+    news_min: int | None = None        # Kauf nur, wenn die Stimmung der Schlagzeilen mindestens so hoch ist
+    news_verkauf: int | None = None    # gehaltenen Wert verkaufen, wenn die Stimmung so tief oder tiefer fällt
 
     @property
     def anteil_pro_position(self) -> float:
