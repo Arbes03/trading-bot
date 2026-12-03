@@ -1,7 +1,16 @@
 {
-  "bargeld": 450.8359303920518,
+  "bargeld": 359.6688813837659,
   "gewinnkonto": 0.7798684298260525,
-  "positionen": {},
+  "positionen": {
+    "1YD.DE": {
+      "stueck": 0.285087,
+      "einstandskurs": 316.27906221008305,
+      "hoechstkurs": 316.27906221008305,
+      "kaufzeit": "2026-12-03 09:32:56.557462+01:00",
+      "kosten": 91.16704900828594,
+      "motor": "schnell"
+    }
+  },
   "letzte_verkaeufe": {
     "NVD.DE": "2026-12-01 15:42:31.509650+01:00",
     "ADS.DE": "2026-11-30 14:38:55.373160+01:00",
@@ -27,8 +36,8 @@
     "UT8.DE": "2026-12-02 17:29:42.488649+01:00"
   },
   "kaeufe_heute": {
-    "tag": "2026-12-02",
-    "anzahl": 7
+    "tag": "2026-12-03",
+    "anzahl": 1
   },
   "pausiert": null,
   "verkauf_angefordert": null,
