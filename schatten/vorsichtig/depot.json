@@ -1,5 +1,5 @@
 {
-  "bargeld": 88.65774359150964,
+  "bargeld": 5.411199035165737e-05,
   "gewinnkonto": 0.0,
   "positionen": {
     "BAYN.DE": {
@@ -21,7 +21,7 @@
     "SHL.DE": {
       "stueck": 2.278214,
       "einstandskurs": 43.37084061050415,
-      "hoechstkurs": 44.47999954223633,
+      "hoechstkurs": 44.63999938964844,
       "kaufzeit": "2026-12-03 13:24:17.765582+01:00",
       "kosten": 99.80805627061912,
       "motor": "vorsichtig"
@@ -29,9 +29,17 @@
     "FRE.DE": {
       "stueck": 1.854604,
       "einstandskurs": 52.80319841575623,
-      "hoechstkurs": 53.220001220703125,
+      "hoechstkurs": 53.33000183105469,
       "kaufzeit": "2026-12-04 10:20:55.615364+01:00",
       "kosten": 98.92902299465516,
+      "motor": "vorsichtig"
+    },
+    "BMW.DE": {
+      "stueck": 1.523041,
+      "einstandskurs": 57.55438591575623,
+      "hoechstkurs": 57.55438591575623,
+      "kaufzeit": "2026-12-04 16:26:54.609243+01:00",
+      "kosten": 88.65768947951929,
       "motor": "vorsichtig"
     }
   },
@@ -41,7 +49,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-04",
-    "anzahl": 1
+    "anzahl": 2
   },
   "pausiert": null,
   "verkauf_angefordert": null,

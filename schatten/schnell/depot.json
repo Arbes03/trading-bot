@@ -1,5 +1,5 @@
 {
-  "bargeld": 84.68359712063797,
+  "bargeld": 0.0001323947122386926,
   "gewinnkonto": 0.7798684298260525,
   "positionen": {
     "EXS1.DE": {
@@ -13,7 +13,7 @@
     "MUV2.DE": {
       "stueck": 0.150339,
       "einstandskurs": 567.941937789917,
-      "hoechstkurs": 572.7999877929688,
+      "hoechstkurs": 573.4000244140625,
       "kaufzeit": "2026-12-04 10:32:00.301275+01:00",
       "kosten": 86.38382298539834,
       "motor": "schnell"
@@ -32,6 +32,14 @@
       "hoechstkurs": 19.385000228881836,
       "kaufzeit": "2026-12-04 14:23:40.717303+01:00",
       "kosten": 78.3807316194854,
+      "motor": "schnell"
+    },
+    "MRK.DE": {
+      "stueck": 0.528006,
+      "einstandskurs": 158.48960944747927,
+      "hoechstkurs": 158.48960944747927,
+      "kaufzeit": "2026-12-04 16:26:54.794004+01:00",
+      "kosten": 84.68346472592573,
       "motor": "schnell"
     }
   },
@@ -69,7 +77,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-04",
-    "anzahl": 8
+    "anzahl": 9
   },
   "pausiert": null,
   "verkauf_angefordert": null,
