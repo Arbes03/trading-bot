@@ -1,11 +1,11 @@
 {
-  "bargeld": 254.60902086802696,
+  "bargeld": 82.0852182076286,
   "gewinnkonto": 0.7798684298260525,
   "positionen": {
     "MTX.DE": {
       "stueck": 0.246208,
       "einstandskurs": 348.587125,
-      "hoechstkurs": 350.70001220703125,
+      "hoechstkurs": 352.3999938964844,
       "kaufzeit": "2026-12-04 09:48:08.861095+01:00",
       "kosten": 86.824938872,
       "motor": "schnell"
@@ -13,9 +13,25 @@
     "EXS1.DE": {
       "stueck": 0.40182,
       "einstandskurs": 212.75317194747927,
-      "hoechstkurs": 212.75317194747927,
+      "hoechstkurs": 212.89999389648438,
       "kaufzeit": "2026-12-04 10:20:55.716520+01:00",
       "kosten": 86.48847955193612,
+      "motor": "schnell"
+    },
+    "MUV2.DE": {
+      "stueck": 0.150339,
+      "einstandskurs": 567.941937789917,
+      "hoechstkurs": 567.941937789917,
+      "kaufzeit": "2026-12-04 10:32:00.301275+01:00",
+      "kosten": 86.38382298539834,
+      "motor": "schnell"
+    },
+    "BTC-EUR": {
+      "stueck": 0.001812,
+      "einstandskurs": 46986.74375,
+      "hoechstkurs": 46986.74375,
+      "kaufzeit": "2026-12-04 10:32:00.301275+01:00",
+      "kosten": 86.139979675,
       "motor": "schnell"
     }
   },
@@ -51,7 +67,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-04",
-    "anzahl": 3
+    "anzahl": 5
   },
   "pausiert": null,
   "verkauf_angefordert": null,
