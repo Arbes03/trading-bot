@@ -1,5 +1,5 @@
 {
-  "bargeld": 78.38074868896467,
+  "bargeld": 1.706947927004876e-05,
   "gewinnkonto": 0.7798684298260525,
   "positionen": {
     "MTX.DE": {
@@ -32,6 +32,14 @@
       "hoechstkurs": 74.0,
       "kaufzeit": "2026-12-04 11:05:08.971996+01:00",
       "kosten": 85.72470149935495,
+      "motor": "schnell"
+    },
+    "EOAN.DE": {
+      "stueck": 4.01044,
+      "einstandskurs": 19.294823415756227,
+      "hoechstkurs": 19.294823415756227,
+      "kaufzeit": "2026-12-04 14:23:40.717303+01:00",
+      "kosten": 78.3807316194854,
       "motor": "schnell"
     }
   },
@@ -69,7 +77,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-04",
-    "anzahl": 7
+    "anzahl": 8
   },
   "pausiert": null,
   "verkauf_angefordert": null,
