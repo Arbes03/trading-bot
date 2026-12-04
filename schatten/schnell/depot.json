@@ -1,7 +1,24 @@
 {
-  "bargeld": 430.14748786341863,
+  "bargeld": 256.2930574509497,
   "gewinnkonto": 0.7798684298260525,
-  "positionen": {},
+  "positionen": {
+    "BMW.DE": {
+      "stueck": 1.517431,
+      "einstandskurs": 56.69417030525208,
+      "hoechstkurs": 56.69417030525208,
+      "kaufzeit": "2026-12-04 09:48:08.861095+01:00",
+      "kosten": 87.02949154046897,
+      "motor": "schnell"
+    },
+    "MTX.DE": {
+      "stueck": 0.246208,
+      "einstandskurs": 348.587125,
+      "hoechstkurs": 348.587125,
+      "kaufzeit": "2026-12-04 09:48:08.861095+01:00",
+      "kosten": 86.824938872,
+      "motor": "schnell"
+    }
+  },
   "letzte_verkaeufe": {
     "NVD.DE": "2026-12-01 15:42:31.509650+01:00",
     "ADS.DE": "2026-12-03 11:55:47.245653+01:00",
@@ -33,8 +50,8 @@
     "BMW.DE": "2026-12-03 15:59:00.662007+01:00"
   },
   "kaeufe_heute": {
-    "tag": "2026-12-03",
-    "anzahl": 9
+    "tag": "2026-12-04",
+    "anzahl": 2
   },
   "pausiert": null,
   "verkauf_angefordert": null,
