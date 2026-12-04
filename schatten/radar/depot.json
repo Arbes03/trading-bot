@@ -1,11 +1,20 @@
 {
-  "bargeld": 500.0,
+  "bargeld": 149.000160620661,
   "gewinnkonto": 0.0,
-  "positionen": {},
+  "positionen": {
+    "45C.DE": {
+      "stueck": 1.438193,
+      "einstandskurs": 243.36082805252076,
+      "hoechstkurs": 243.36082805252076,
+      "kaufzeit": "2026-12-04 09:37:15.180683+01:00",
+      "kosten": 350.999839379339,
+      "motor": "radar"
+    }
+  },
   "letzte_verkaeufe": {},
   "kaeufe_heute": {
-    "tag": "",
-    "anzahl": 0
+    "tag": "2026-12-04",
+    "anzahl": 1
   },
   "pausiert": null,
   "verkauf_angefordert": null,
