@@ -5,7 +5,7 @@
     "BMW.DE": {
       "stueck": 1.517431,
       "einstandskurs": 56.69417030525208,
-      "hoechstkurs": 56.69417030525208,
+      "hoechstkurs": 56.70000076293945,
       "kaufzeit": "2026-12-04 09:48:08.861095+01:00",
       "kosten": 87.02949154046897,
       "motor": "schnell"
@@ -13,7 +13,7 @@
     "MTX.DE": {
       "stueck": 0.246208,
       "einstandskurs": 348.587125,
-      "hoechstkurs": 348.587125,
+      "hoechstkurs": 349.8999938964844,
       "kaufzeit": "2026-12-04 09:48:08.861095+01:00",
       "kosten": 86.824938872,
       "motor": "schnell"
