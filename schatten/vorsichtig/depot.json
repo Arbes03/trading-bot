@@ -21,7 +21,7 @@
     "SHL.DE": {
       "stueck": 2.278214,
       "einstandskurs": 43.37084061050415,
-      "hoechstkurs": 44.349998474121094,
+      "hoechstkurs": 44.41999816894531,
       "kaufzeit": "2026-12-03 13:24:17.765582+01:00",
       "kosten": 99.80805627061912,
       "motor": "vorsichtig"
@@ -29,7 +29,7 @@
     "FRE.DE": {
       "stueck": 1.854604,
       "einstandskurs": 52.80319841575623,
-      "hoechstkurs": 52.939998626708984,
+      "hoechstkurs": 52.95000076293945,
       "kaufzeit": "2026-12-04 10:20:55.615364+01:00",
       "kosten": 98.92902299465516,
       "motor": "vorsichtig"
