@@ -13,7 +13,7 @@
     "EXS1.DE": {
       "stueck": 0.40182,
       "einstandskurs": 212.75317194747927,
-      "hoechstkurs": 213.14999389648438,
+      "hoechstkurs": 213.1999969482422,
       "kaufzeit": "2026-12-04 10:20:55.716520+01:00",
       "kosten": 86.48847955193612,
       "motor": "schnell"
@@ -29,7 +29,7 @@
     "CON.DE": {
       "stueck": 1.150238,
       "einstandskurs": 73.65840938949586,
-      "hoechstkurs": 73.66000366210938,
+      "hoechstkurs": 73.77999877929688,
       "kaufzeit": "2026-12-04 11:05:08.971996+01:00",
       "kosten": 85.72470149935495,
       "motor": "schnell"
@@ -37,7 +37,7 @@
     "ENR.DE": {
       "stueck": 0.60862,
       "einstandskurs": 130.65265011596682,
-      "hoechstkurs": 130.65265011596682,
+      "hoechstkurs": 130.82000732421875,
       "kaufzeit": "2026-12-04 11:26:59.497830+01:00",
       "kosten": 80.51781591357974,
       "motor": "schnell"
