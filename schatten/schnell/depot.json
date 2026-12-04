@@ -1,13 +1,21 @@
 {
-  "bargeld": 341.09750041996307,
+  "bargeld": 254.60902086802696,
   "gewinnkonto": 0.7798684298260525,
   "positionen": {
     "MTX.DE": {
       "stueck": 0.246208,
       "einstandskurs": 348.587125,
-      "hoechstkurs": 350.3999938964844,
+      "hoechstkurs": 350.70001220703125,
       "kaufzeit": "2026-12-04 09:48:08.861095+01:00",
       "kosten": 86.824938872,
+      "motor": "schnell"
+    },
+    "EXS1.DE": {
+      "stueck": 0.40182,
+      "einstandskurs": 212.75317194747927,
+      "hoechstkurs": 212.75317194747927,
+      "kaufzeit": "2026-12-04 10:20:55.716520+01:00",
+      "kosten": 86.48847955193612,
       "motor": "schnell"
     }
   },
@@ -43,7 +51,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-04",
-    "anzahl": 2
+    "anzahl": 3
   },
   "pausiert": null,
   "verkauf_angefordert": null,
