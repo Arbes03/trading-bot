@@ -1,13 +1,21 @@
 {
-  "bargeld": 325.6383415669509,
+  "bargeld": 242.9659433241793,
   "gewinnkonto": 0.7798684298260525,
   "positionen": {
     "XRP-EUR": {
       "stueck": 120.982777,
       "einstandskurs": 0.674968678727746,
-      "hoechstkurs": 0.6787999868392944,
+      "hoechstkurs": 0.6837999820709229,
       "kaufzeit": "2026-12-05 15:02:19.509369+01:00",
       "kosten": 82.65958514050354,
+      "motor": "schnell"
+    },
+    "ETH-EUR": {
+      "stueck": 0.066401,
+      "einstandskurs": 1229.9874737243654,
+      "hoechstkurs": 1229.9874737243654,
+      "kaufzeit": "2026-12-05 15:24:12.653218+01:00",
+      "kosten": 82.67239824277159,
       "motor": "schnell"
     }
   },
@@ -49,7 +57,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-05",
-    "anzahl": 2
+    "anzahl": 3
   },
   "pausiert": null,
   "verkauf_angefordert": null,
