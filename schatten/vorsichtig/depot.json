@@ -21,7 +21,7 @@
     "SHL.DE": {
       "stueck": 2.278214,
       "einstandskurs": 43.37084061050415,
-      "hoechstkurs": 44.97999954223633,
+      "hoechstkurs": 45.0099983215332,
       "kaufzeit": "2026-12-03 13:24:17.765582+01:00",
       "kosten": 99.80805627061912,
       "motor": "vorsichtig"
@@ -37,7 +37,7 @@
     "BMW.DE": {
       "stueck": 1.523041,
       "einstandskurs": 57.55438591575623,
-      "hoechstkurs": 58.15999984741211,
+      "hoechstkurs": 58.20000076293945,
       "kaufzeit": "2026-12-04 16:26:54.609243+01:00",
       "kosten": 88.65768947951929,
       "motor": "vorsichtig"
