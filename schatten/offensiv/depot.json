@@ -1,7 +1,32 @@
 {
-  "bargeld": 478.8945264482347,
+  "bargeld": 2.8181354358177657,
   "gewinnkonto": 1.6679844036839597,
-  "positionen": {},
+  "positionen": {
+    "DTG.DE": {
+      "stueck": 3.443672,
+      "einstandskurs": 45.891471068382266,
+      "hoechstkurs": 45.891471068382266,
+      "kaufzeit": "2026-12-07 09:36:36.192289+01:00",
+      "kosten": 159.03517395699808,
+      "motor": "offensiv"
+    },
+    "RWE.DE": {
+      "stueck": 2.583624,
+      "einstandskurs": 61.035255457878115,
+      "hoechstkurs": 61.035255457878115,
+      "kaufzeit": "2026-12-07 09:36:36.192289+01:00",
+      "kosten": 158.69215084710487,
+      "motor": "offensiv"
+    },
+    "ENR.DE": {
+      "stueck": 1.222868,
+      "einstandskurs": 128.67215938949587,
+      "hoechstkurs": 128.67215938949587,
+      "kaufzeit": "2026-12-07 09:36:36.192289+01:00",
+      "kosten": 158.34906620831404,
+      "motor": "offensiv"
+    }
+  },
   "letzte_verkaeufe": {
     "VOW3.DE": "2026-12-02 09:21:30.742247+01:00",
     "MTE.DE": "2026-12-04 09:26:13.756823+01:00",
@@ -10,8 +35,8 @@
     "PTX.DE": "2026-12-04 09:26:13.756823+01:00"
   },
   "kaeufe_heute": {
-    "tag": "2026-12-03",
-    "anzahl": 1
+    "tag": "2026-12-07",
+    "anzahl": 3
   },
   "pausiert": null,
   "verkauf_angefordert": null,
