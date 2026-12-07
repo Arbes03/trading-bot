@@ -1,11 +1,11 @@
 {
-  "bargeld": 76.72352659496823,
+  "bargeld": 3.4384780320806385e-06,
   "gewinnkonto": 0.7798684298260525,
   "positionen": {
     "BAS.DE": {
       "stueck": 1.549101,
       "einstandskurs": 51.432853168487554,
-      "hoechstkurs": 51.58000183105469,
+      "hoechstkurs": 51.63999938964844,
       "kaufzeit": "2026-12-07 09:58:38.406352+01:00",
       "kosten": 80.67468427615724,
       "motor": "schnell"
@@ -13,7 +13,7 @@
     "SAP.DE": {
       "stueck": 0.416485,
       "einstandskurs": 190.82769377899172,
-      "hoechstkurs": 191.1999969482422,
+      "hoechstkurs": 191.63999938964844,
       "kaufzeit": "2026-12-07 10:09:29.040275+01:00",
       "kosten": 80.47687204354337,
       "motor": "schnell"
@@ -21,7 +21,7 @@
     "ABEA.DE": {
       "stueck": 0.29835,
       "einstandskurs": 265.9664688949585,
-      "hoechstkurs": 265.9664688949585,
+      "hoechstkurs": 266.6499938964844,
       "kaufzeit": "2026-12-07 10:31:07.954126+01:00",
       "kosten": 80.35109599481086,
       "motor": "schnell"
@@ -32,6 +32,14 @@
       "hoechstkurs": 86.75168585777284,
       "kaufzeit": "2026-12-07 10:31:07.954126+01:00",
       "kosten": 80.14729333053805,
+      "motor": "schnell"
+    },
+    "DBK.DE": {
+      "stueck": 2.519707,
+      "einstandskurs": 30.05251132631302,
+      "hoechstkurs": 30.05251132631302,
+      "kaufzeit": "2026-12-07 10:42:16.173449+01:00",
+      "kosten": 76.7235231564902,
       "motor": "schnell"
     }
   },
@@ -75,7 +83,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-07",
-    "anzahl": 4
+    "anzahl": 5
   },
   "pausiert": null,
   "verkauf_angefordert": null,
