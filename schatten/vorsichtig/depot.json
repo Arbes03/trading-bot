@@ -13,7 +13,7 @@
     "QIA.DE": {
       "stueck": 2.207969,
       "einstandskurs": 45.191295305252076,
-      "hoechstkurs": 45.34000015258789,
+      "hoechstkurs": 45.345001220703125,
       "kaufzeit": "2026-12-01 15:31:18.145216+01:00",
       "kosten": 100.78097910384211,
       "motor": "vorsichtig"
@@ -29,7 +29,7 @@
     "FRE.DE": {
       "stueck": 1.854604,
       "einstandskurs": 52.80319841575623,
-      "hoechstkurs": 53.869998931884766,
+      "hoechstkurs": 53.93000030517578,
       "kaufzeit": "2026-12-04 10:20:55.615364+01:00",
       "kosten": 98.92902299465516,
       "motor": "vorsichtig"

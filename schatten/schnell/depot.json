@@ -5,7 +5,7 @@
     "BAS.DE": {
       "stueck": 1.549101,
       "einstandskurs": 51.432853168487554,
-      "hoechstkurs": 51.439998626708984,
+      "hoechstkurs": 51.5099983215332,
       "kaufzeit": "2026-12-07 09:58:38.406352+01:00",
       "kosten": 80.67468427615724,
       "motor": "schnell"
@@ -13,7 +13,7 @@
     "SAP.DE": {
       "stueck": 0.416485,
       "einstandskurs": 190.82769377899172,
-      "hoechstkurs": 190.82769377899172,
+      "hoechstkurs": 191.17999267578125,
       "kaufzeit": "2026-12-07 10:09:29.040275+01:00",
       "kosten": 80.47687204354337,
       "motor": "schnell"
