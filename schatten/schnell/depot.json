@@ -1,11 +1,11 @@
 {
-  "bargeld": 73.2252257510528,
+  "bargeld": 6.424270881666416e-05,
   "gewinnkonto": 0.7798684298260525,
   "positionen": {
     "VWCE.DE": {
       "stueck": 0.455049,
       "einstandskurs": 167.10176255798342,
-      "hoechstkurs": 167.1199951171875,
+      "hoechstkurs": 167.24000549316406,
       "kaufzeit": "2026-12-08 09:31:45.687938+01:00",
       "kosten": 77.0394899502478,
       "motor": "schnell"
@@ -13,7 +13,7 @@
     "SXRV.DE": {
       "stueck": 0.053808,
       "einstandskurs": 1409.3522500000001,
-      "hoechstkurs": 1409.3522500000001,
+      "hoechstkurs": 1409.5999755859375,
       "kaufzeit": "2026-12-08 09:31:45.687938+01:00",
       "kosten": 76.83442586800001,
       "motor": "schnell"
@@ -21,7 +21,7 @@
     "EXS1.DE": {
       "stueck": 0.354408,
       "einstandskurs": 213.40334360504153,
-      "hoechstkurs": 213.85000610351562,
+      "hoechstkurs": 214.0,
       "kaufzeit": "2026-12-08 09:31:45.687938+01:00",
       "kosten": 76.63185220037556,
       "motor": "schnell"
@@ -29,9 +29,17 @@
     "HNR1.DE": {
       "stueck": 0.251158,
       "einstandskurs": 300.47509389495855,
-      "hoechstkurs": 300.47509389495855,
+      "hoechstkurs": 300.6000061035156,
       "kaufzeit": "2026-12-08 09:42:47.742463+01:00",
       "kosten": 76.46672363246999,
+      "motor": "schnell"
+    },
+    "SAP.DE": {
+      "stueck": 0.378325,
+      "einstandskurs": 190.90771561050417,
+      "hoechstkurs": 190.90771561050417,
+      "kaufzeit": "2026-12-08 09:53:48.696472+01:00",
+      "kosten": 73.22516150834399,
       "motor": "schnell"
     }
   },
@@ -78,7 +86,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-08",
-    "anzahl": 4
+    "anzahl": 5
   },
   "pausiert": null,
   "verkauf_angefordert": null,
