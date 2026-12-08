@@ -1,5 +1,5 @@
 {
-  "bargeld": 156.00769392564538,
+  "bargeld": 6.224736404192299e-05,
   "gewinnkonto": 1.6679844036839597,
   "positionen": {
     "DTG.DE": {
@@ -17,6 +17,14 @@
       "kaufzeit": "2026-12-07 09:36:36.192289+01:00",
       "kosten": 158.69215084710487,
       "motor": "offensiv"
+    },
+    "G24.DE": {
+      "stueck": 1.755027,
+      "einstandskurs": 88.32207805252077,
+      "hoechstkurs": 88.32207805252077,
+      "kaufzeit": "2026-12-08 09:31:45.556238+01:00",
+      "kosten": 156.00763167828134,
+      "motor": "offensiv"
     }
   },
   "letzte_verkaeufe": {
@@ -28,8 +36,8 @@
     "ENR.DE": "2026-12-07 14:21:34.334375+01:00"
   },
   "kaeufe_heute": {
-    "tag": "2026-12-07",
-    "anzahl": 3
+    "tag": "2026-12-08",
+    "anzahl": 1
   },
   "pausiert": null,
   "verkauf_angefordert": null,
