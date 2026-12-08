@@ -1,13 +1,22 @@
 {
-  "bargeld": 492.44699951116445,
+  "bargeld": 146.7343857618709,
   "gewinnkonto": 18.623913807891142,
-  "positionen": {},
+  "positionen": {
+    "FB2A.DE": {
+      "stueck": 0.56238,
+      "einstandskurs": 612.953187789917,
+      "hoechstkurs": 612.953187789917,
+      "kaufzeit": "2026-12-08 13:54:22.941903+01:00",
+      "kosten": 345.71261374929355,
+      "motor": "turbo"
+    }
+  },
   "letzte_verkaeufe": {
     "MTE.DE": "2026-12-04 15:53:13.427920+01:00",
     "SOL-EUR": "2026-12-08 08:26:18.793448+01:00"
   },
   "kaeufe_heute": {
-    "tag": "2026-12-06",
+    "tag": "2026-12-08",
     "anzahl": 1
   },
   "pausiert": null,
