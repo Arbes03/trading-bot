@@ -1,5 +1,5 @@
 {
-  "bargeld": 74.45237896551183,
+  "bargeld": 6.29899194848349e-06,
   "gewinnkonto": 0.7798684298260525,
   "positionen": {
     "VWCE.DE": {
@@ -32,6 +32,14 @@
       "hoechstkurs": 190.90771561050417,
       "kaufzeit": "2026-12-08 09:53:48.696472+01:00",
       "kosten": 73.22516150834399,
+      "motor": "schnell"
+    },
+    "SY1.DE": {
+      "stueck": 0.737882,
+      "einstandskurs": 99.54487664222718,
+      "hoechstkurs": 99.54487664222718,
+      "kaufzeit": "2026-12-08 11:53:41.833303+01:00",
+      "kosten": 74.45237266651988,
       "motor": "schnell"
     }
   },
@@ -78,7 +86,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-08",
-    "anzahl": 5
+    "anzahl": 6
   },
   "pausiert": null,
   "verkauf_angefordert": null,
