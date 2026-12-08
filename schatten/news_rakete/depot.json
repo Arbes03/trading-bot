@@ -1,17 +1,10 @@
 {
-  "bargeld": 149.00007386568603,
+  "bargeld": 488.88490443426736,
   "gewinnkonto": 0.0,
-  "positionen": {
-    "PTX.DE": {
-      "stueck": 2.069998,
-      "einstandskurs": 169.08225328445437,
-      "hoechstkurs": 169.75999450683594,
-      "kaufzeit": "2026-12-03 15:37:02.887901+01:00",
-      "kosten": 350.99992613431397,
-      "motor": "news_rakete"
-    }
+  "positionen": {},
+  "letzte_verkaeufe": {
+    "PTX.DE": "2026-12-08 09:20:51.614064+01:00"
   },
-  "letzte_verkaeufe": {},
   "kaeufe_heute": {
     "tag": "2026-12-03",
     "anzahl": 1
