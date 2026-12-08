@@ -20,7 +20,11 @@
     "tag": "2026-12-06",
     "anzahl": 1
   },
-  "pausiert": null,
+  "pausiert": {
+    "seit": "2026-12-08 08:37",
+    "grund": "Depot bei 448.45 EUR, unter der Grenze von 448.87 EUR (-5% vom Wert bei der letzten Freigabe)",
+    "art": "notbremse"
+  },
   "verkauf_angefordert": null,
   "vergleich_start": {
     "kurs": 127.31500244140625,
