@@ -1,5 +1,5 @@
 {
-  "bargeld": 69.68024043957216,
+  "bargeld": 4.1412822440634045e-05,
   "gewinnkonto": 0.7798684298260525,
   "positionen": {
     "AIR.DE": {
@@ -21,7 +21,7 @@
     "MTX.DE": {
       "stueck": 0.210806,
       "einstandskurs": 341.78543721008305,
-      "hoechstkurs": 341.78543721008305,
+      "hoechstkurs": 341.8999938964844,
       "kaufzeit": "2026-12-09 09:30:06.982571+01:00",
       "kosten": 73.05042087650877,
       "motor": "schnell"
@@ -29,9 +29,17 @@
     "APC.DE": {
       "stueck": 0.221285,
       "einstandskurs": 324.6811561050415,
-      "hoechstkurs": 324.6811561050415,
+      "hoechstkurs": 324.95001220703125,
       "kaufzeit": "2026-12-09 09:30:06.982571+01:00",
       "kosten": 72.84706962870412,
+      "motor": "schnell"
+    },
+    "QIA.DE": {
+      "stueck": 1.514236,
+      "einstandskurs": 45.3563374710083,
+      "hoechstkurs": 45.3563374710083,
+      "kaufzeit": "2026-12-09 09:41:01.628637+01:00",
+      "kosten": 69.68019902674972,
       "motor": "schnell"
     }
   },
@@ -82,7 +90,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-09",
-    "anzahl": 4
+    "anzahl": 5
   },
   "pausiert": null,
   "verkauf_angefordert": null,
