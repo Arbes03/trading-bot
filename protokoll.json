@@ -1,5 +1,9 @@
 [
  {
+  "zeit": "09.12. 20:50",
+  "text": "Prüfrunde fertig (Turbo (1 Rakete)): Depot 445.34 EUR, Kurse für 4/70 Werte"
+ },
+ {
   "zeit": "09.12. 20:39",
   "text": "Prüfrunde fertig (Turbo (1 Rakete)): Depot 445.34 EUR, Kurse für 4/70 Werte"
  },
@@ -794,9 +798,5 @@
  {
   "zeit": "08.12. 08:37",
   "text": "Prüfrunde fertig (Turbo (1 Rakete)): Depot 448.45 EUR, Kurse für 4/70 Werte"
- },
- {
-  "zeit": "08.12. 08:37",
-  "text": "NOTBREMSE: alles verkauft, Bot pausiert. Depot bei 448.45 EUR, unter der Grenze von 448.87 EUR (-5% vom Wert bei der letzten Freigabe)"
  }
 ]
