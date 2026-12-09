@@ -1,7 +1,40 @@
 {
-  "bargeld": 362.28995326261554,
+  "bargeld": 69.68024043957216,
   "gewinnkonto": 0.7798684298260525,
-  "positionen": {},
+  "positionen": {
+    "AIR.DE": {
+      "stueck": 0.365267,
+      "einstandskurs": 198.3695873260498,
+      "hoechstkurs": 198.3695873260498,
+      "kaufzeit": "2026-12-09 09:30:06.982571+01:00",
+      "kosten": 73.45786405382424,
+      "motor": "schnell"
+    },
+    "DHL.DE": {
+      "stueck": 1.188488,
+      "einstandskurs": 60.7951937789917,
+      "hoechstkurs": 60.7951937789917,
+      "kaufzeit": "2026-12-09 09:30:06.982571+01:00",
+      "kosten": 73.25435826400629,
+      "motor": "schnell"
+    },
+    "MTX.DE": {
+      "stueck": 0.210806,
+      "einstandskurs": 341.78543721008305,
+      "hoechstkurs": 341.78543721008305,
+      "kaufzeit": "2026-12-09 09:30:06.982571+01:00",
+      "kosten": 73.05042087650877,
+      "motor": "schnell"
+    },
+    "APC.DE": {
+      "stueck": 0.221285,
+      "einstandskurs": 324.6811561050415,
+      "hoechstkurs": 324.6811561050415,
+      "kaufzeit": "2026-12-09 09:30:06.982571+01:00",
+      "kosten": 72.84706962870412,
+      "motor": "schnell"
+    }
+  },
   "letzte_verkaeufe": {
     "NVD.DE": "2026-12-01 15:42:31.509650+01:00",
     "ADS.DE": "2026-12-03 11:55:47.245653+01:00",
@@ -48,8 +81,8 @@
     "VWCE.DE": "2026-12-08 17:23:08.412525+01:00"
   },
   "kaeufe_heute": {
-    "tag": "2026-12-08",
-    "anzahl": 8
+    "tag": "2026-12-09",
+    "anzahl": 4
   },
   "pausiert": null,
   "verkauf_angefordert": null,
