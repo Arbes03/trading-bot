@@ -5,7 +5,7 @@
     "AIR.DE": {
       "stueck": 0.365267,
       "einstandskurs": 198.3695873260498,
-      "hoechstkurs": 198.44000244140625,
+      "hoechstkurs": 199.02000427246094,
       "kaufzeit": "2026-12-09 09:30:06.982571+01:00",
       "kosten": 73.45786405382424,
       "motor": "schnell"
@@ -21,7 +21,7 @@
     "MTX.DE": {
       "stueck": 0.210806,
       "einstandskurs": 341.78543721008305,
-      "hoechstkurs": 341.8999938964844,
+      "hoechstkurs": 344.70001220703125,
       "kaufzeit": "2026-12-09 09:30:06.982571+01:00",
       "kosten": 73.05042087650877,
       "motor": "schnell"
