@@ -5,7 +5,7 @@
     "CIS.DE": {
       "stueck": 3.339946,
       "einstandskurs": 101.92547652626038,
-      "hoechstkurs": 108.58000183105469,
+      "hoechstkurs": 109.0,
       "kaufzeit": "2026-12-08 09:31:48.048815+01:00",
       "kosten": 341.42558762197723,
       "motor": "radar"
