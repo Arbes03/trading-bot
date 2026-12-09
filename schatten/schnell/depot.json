@@ -1,5 +1,5 @@
 {
-  "bargeld": 71.02817116805767,
+  "bargeld": 5.178297840302548e-06,
   "gewinnkonto": 0.7798684298260525,
   "positionen": {
     "AIR.DE": {
@@ -32,6 +32,14 @@
       "hoechstkurs": 45.3563374710083,
       "kaufzeit": "2026-12-09 09:41:01.628637+01:00",
       "kosten": 69.68019902674972,
+      "motor": "schnell"
+    },
+    "SY1.DE": {
+      "stueck": 0.703342,
+      "einstandskurs": 99.56488591575624,
+      "hoechstkurs": 99.56488591575624,
+      "kaufzeit": "2026-12-09 12:04:20.103668+01:00",
+      "kosten": 71.02816598975983,
       "motor": "schnell"
     }
   },
@@ -82,7 +90,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-09",
-    "anzahl": 5
+    "anzahl": 6
   },
   "pausiert": null,
   "verkauf_angefordert": null,
