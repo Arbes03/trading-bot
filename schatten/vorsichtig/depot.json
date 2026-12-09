@@ -1,5 +1,5 @@
 {
-  "bargeld": 0.0001056604980362863,
+  "bargeld": 7.461089107607677e-05,
   "gewinnkonto": 0.0,
   "positionen": {
     "BAYN.DE": {
@@ -34,23 +34,24 @@
       "kosten": 98.92902299465516,
       "motor": "vorsichtig"
     },
-    "ENR.DE": {
-      "stueck": 0.663317,
-      "einstandskurs": 127.69191866302491,
-      "hoechstkurs": 127.69191866302491,
-      "kaufzeit": "2026-12-09 09:30:06.806685+01:00",
-      "kosten": 85.7002204118017,
+    "APC.DE": {
+      "stueck": 0.251992,
+      "einstandskurs": 324.281062210083,
+      "hoechstkurs": 324.281062210083,
+      "kaufzeit": "2026-12-09 11:42:19.014632+01:00",
+      "kosten": 82.71623342844323,
       "motor": "vorsichtig"
     }
   },
   "letzte_verkaeufe": {
     "HNR1.DE": "2026-12-02 10:16:25.654766+01:00",
     "ZAL.DE": "2026-12-04 09:26:13.700370+01:00",
-    "BMW.DE": "2026-12-08 17:01:06.684375+01:00"
+    "BMW.DE": "2026-12-08 17:01:06.684375+01:00",
+    "ENR.DE": "2026-12-09 11:42:19.014632+01:00"
   },
   "kaeufe_heute": {
     "tag": "2026-12-09",
-    "anzahl": 1
+    "anzahl": 2
   },
   "pausiert": null,
   "verkauf_angefordert": null,
