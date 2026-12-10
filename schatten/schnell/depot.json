@@ -13,7 +13,7 @@
     "G24.DE": {
       "stueck": 0.767487,
       "einstandskurs": 90.37258597373963,
-      "hoechstkurs": 90.44999694824219,
+      "hoechstkurs": 90.5,
       "kaufzeit": "2026-12-10 11:00:42.494606+01:00",
       "kosten": 70.3597848912275,
       "motor": "schnell"
@@ -29,7 +29,7 @@
     "MUV2.DE": {
       "stueck": 0.117252,
       "einstandskurs": 586.546624420166,
-      "hoechstkurs": 586.546624420166,
+      "hoechstkurs": 586.7999877929688,
       "kaufzeit": "2026-12-10 12:18:11.436600+01:00",
       "kosten": 69.7737648065133,
       "motor": "schnell"
@@ -37,7 +37,7 @@
     "ORC.DE": {
       "stueck": 0.709452,
       "einstandskurs": 91.39284524726868,
-      "hoechstkurs": 91.39284524726868,
+      "hoechstkurs": 91.70999908447266,
       "kaufzeit": "2026-12-10 12:29:04.886560+01:00",
       "kosten": 65.83883684636525,
       "motor": "schnell"
