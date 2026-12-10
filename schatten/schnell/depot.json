@@ -1,11 +1,11 @@
 {
-  "bargeld": 65.838848827671,
+  "bargeld": 1.1981305746644466e-05,
   "gewinnkonto": 1.736545203131243,
   "positionen": {
     "NVD.DE": {
       "stueck": 0.567901,
       "einstandskurs": 122.45060316848756,
-      "hoechstkurs": 123.37999725341797,
+      "hoechstkurs": 123.58000183105469,
       "kaufzeit": "2026-12-10 10:49:25.006165+01:00",
       "kosten": 70.53981998998725,
       "motor": "schnell"
@@ -13,7 +13,7 @@
     "G24.DE": {
       "stueck": 0.767487,
       "einstandskurs": 90.37258597373963,
-      "hoechstkurs": 90.37258597373963,
+      "hoechstkurs": 90.44999694824219,
       "kaufzeit": "2026-12-10 11:00:42.494606+01:00",
       "kosten": 70.3597848912275,
       "motor": "schnell"
@@ -32,6 +32,14 @@
       "hoechstkurs": 586.546624420166,
       "kaufzeit": "2026-12-10 12:18:11.436600+01:00",
       "kosten": 69.7737648065133,
+      "motor": "schnell"
+    },
+    "ORC.DE": {
+      "stueck": 0.709452,
+      "einstandskurs": 91.39284524726868,
+      "hoechstkurs": 91.39284524726868,
+      "kaufzeit": "2026-12-10 12:29:04.886560+01:00",
+      "kosten": 65.83883684636525,
       "motor": "schnell"
     }
   },
@@ -84,7 +92,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-10",
-    "anzahl": 5
+    "anzahl": 6
   },
   "pausiert": null,
   "verkauf_angefordert": null,
