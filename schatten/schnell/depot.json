@@ -1,5 +1,5 @@
 {
-  "bargeld": 205.47059174427375,
+  "bargeld": 135.6126136341843,
   "gewinnkonto": 1.736545203131243,
   "positionen": {
     "NVD.DE": {
@@ -16,6 +16,14 @@
       "hoechstkurs": 90.37258597373963,
       "kaufzeit": "2026-12-10 11:00:42.494606+01:00",
       "kosten": 70.3597848912275,
+      "motor": "schnell"
+    },
+    "RWE.DE": {
+      "stueck": 1.142775,
+      "einstandskurs": 60.25506167888642,
+      "hoechstkurs": 60.25506167888642,
+      "kaufzeit": "2026-12-10 12:06:58.613873+01:00",
+      "kosten": 69.85797811008943,
       "motor": "schnell"
     }
   },
@@ -68,7 +76,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-10",
-    "anzahl": 3
+    "anzahl": 4
   },
   "pausiert": null,
   "verkauf_angefordert": null,
