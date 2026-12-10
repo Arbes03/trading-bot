@@ -1,5 +1,5 @@
 {
-  "bargeld": 208.15655199071347,
+  "bargeld": 136.97321388041536,
   "gewinnkonto": 1.736545203131243,
   "positionen": {
     "AIR.DE": {
@@ -16,6 +16,14 @@
       "hoechstkurs": 45.3563374710083,
       "kaufzeit": "2026-12-09 09:41:01.628637+01:00",
       "kosten": 69.68019902674972,
+      "motor": "schnell"
+    },
+    "MUV2.DE": {
+      "stueck": 0.119696,
+      "einstandskurs": 586.3465622100831,
+      "hoechstkurs": 586.3465622100831,
+      "kaufzeit": "2026-12-10 10:05:30.903542+01:00",
+      "kosten": 71.18333811029811,
       "motor": "schnell"
     }
   },
@@ -66,8 +74,8 @@
     "BNR.DE": "2026-12-10 09:32:24.000576+01:00"
   },
   "kaeufe_heute": {
-    "tag": "2026-12-09",
-    "anzahl": 7
+    "tag": "2026-12-10",
+    "anzahl": 1
   },
   "pausiert": null,
   "verkauf_angefordert": null,
