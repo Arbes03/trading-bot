@@ -1,5 +1,5 @@
 {
-  "bargeld": 202.991854596779,
+  "bargeld": 132.6320697055515,
   "gewinnkonto": 1.736545203131243,
   "positionen": {
     "AIR.DE": {
@@ -13,9 +13,17 @@
     "NVD.DE": {
       "stueck": 0.567901,
       "einstandskurs": 122.45060316848756,
-      "hoechstkurs": 122.45060316848756,
+      "hoechstkurs": 122.81999969482422,
       "kaufzeit": "2026-12-10 10:49:25.006165+01:00",
       "kosten": 70.53981998998725,
+      "motor": "schnell"
+    },
+    "G24.DE": {
+      "stueck": 0.767487,
+      "einstandskurs": 90.37258597373963,
+      "hoechstkurs": 90.37258597373963,
+      "kaufzeit": "2026-12-10 11:00:42.494606+01:00",
+      "kosten": 70.3597848912275,
       "motor": "schnell"
     }
   },
@@ -67,7 +75,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-10",
-    "anzahl": 2
+    "anzahl": 3
   },
   "pausiert": null,
   "verkauf_angefordert": null,
