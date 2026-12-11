@@ -1,7 +1,16 @@
 {
-  "bargeld": 337.1095048426177,
+  "bargeld": 268.68761041845863,
   "gewinnkonto": 2.512860800696643,
-  "positionen": {},
+  "positionen": {
+    "BEI.DE": {
+      "stueck": 0.848289,
+      "einstandskurs": 79.47986408424379,
+      "hoechstkurs": 79.47986408424379,
+      "kaufzeit": "2026-12-11 10:10:14.826705+01:00",
+      "kosten": 68.42189442415908,
+      "motor": "schnell"
+    }
+  },
   "letzte_verkaeufe": {
     "NVD.DE": "2026-12-10 15:26:55.034549+01:00",
     "ADS.DE": "2026-12-03 11:55:47.245653+01:00",
@@ -52,8 +61,8 @@
     "ORC.DE": "2026-12-10 16:00:31.968655+01:00"
   },
   "kaeufe_heute": {
-    "tag": "2026-12-10",
-    "anzahl": 6
+    "tag": "2026-12-11",
+    "anzahl": 1
   },
   "pausiert": null,
   "verkauf_angefordert": null,
