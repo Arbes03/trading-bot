@@ -1,11 +1,11 @@
 {
-  "bargeld": 131.49772971998763,
+  "bargeld": 63.992788060014476,
   "gewinnkonto": 2.512860800696643,
   "positionen": {
     "ETH-EUR": {
       "stueck": 0.050164,
       "einstandskurs": 1335.5637879638673,
-      "hoechstkurs": 1340.699951171875,
+      "hoechstkurs": 1344.5400390625,
       "kaufzeit": "2026-12-11 10:43:04.185700+01:00",
       "kosten": 67.99722185941944,
       "motor": "schnell"
@@ -21,9 +21,17 @@
     "SOL-EUR": {
       "stueck": 1.260255,
       "einstandskurs": 52.88321643161774,
-      "hoechstkurs": 52.88321643161774,
+      "hoechstkurs": 52.970001220703125,
       "kaufzeit": "2026-12-11 10:54:10.446907+01:00",
       "kosten": 67.64633792402842,
+      "motor": "schnell"
+    },
+    "SY1.DE": {
+      "stueck": 0.688,
+      "einstandskurs": 96.66415938949586,
+      "hoechstkurs": 96.66415938949586,
+      "kaufzeit": "2026-12-11 11:05:07.319367+01:00",
+      "kosten": 67.50494165997316,
       "motor": "schnell"
     }
   },
@@ -79,7 +87,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-11",
-    "anzahl": 4
+    "anzahl": 5
   },
   "pausiert": null,
   "verkauf_angefordert": null,
