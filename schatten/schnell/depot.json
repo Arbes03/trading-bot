@@ -5,7 +5,7 @@
     "ETH-EUR": {
       "stueck": 0.050164,
       "einstandskurs": 1335.5637879638673,
-      "hoechstkurs": 1348.1099853515625,
+      "hoechstkurs": 1349.530029296875,
       "kaufzeit": "2026-12-11 10:43:04.185700+01:00",
       "kosten": 67.99722185941944,
       "motor": "schnell"
@@ -29,7 +29,7 @@
     "SY1.DE": {
       "stueck": 0.688,
       "einstandskurs": 96.66415938949586,
-      "hoechstkurs": 97.33999633789062,
+      "hoechstkurs": 97.41999816894531,
       "kaufzeit": "2026-12-11 11:05:07.319367+01:00",
       "kosten": 67.50494165997316,
       "motor": "schnell"
