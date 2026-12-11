@@ -13,7 +13,7 @@
     "FB2A.DE": {
       "stueck": 0.254445,
       "einstandskurs": 589.247250579834,
-      "hoechstkurs": 624.9000244140625,
+      "hoechstkurs": 625.5999755859375,
       "kaufzeit": "2026-12-11 09:37:14.563012+01:00",
       "kosten": 150.93101667378585,
       "motor": "offensiv"
@@ -21,7 +21,7 @@
     "1YD.DE": {
       "stueck": 0.48905,
       "einstandskurs": 309.82743750000003,
-      "hoechstkurs": 309.82743750000003,
+      "hoechstkurs": 310.0,
       "kaufzeit": "2026-12-11 15:52:34.051939+01:00",
       "kosten": 152.52110830937502,
       "motor": "offensiv"
