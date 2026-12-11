@@ -1,13 +1,29 @@
 {
-  "bargeld": 266.99377406290427,
+  "bargeld": 131.49772971998763,
   "gewinnkonto": 2.512860800696643,
   "positionen": {
     "ETH-EUR": {
       "stueck": 0.050164,
       "einstandskurs": 1335.5637879638673,
-      "hoechstkurs": 1335.5637879638673,
+      "hoechstkurs": 1340.699951171875,
       "kaufzeit": "2026-12-11 10:43:04.185700+01:00",
       "kosten": 67.99722185941944,
+      "motor": "schnell"
+    },
+    "FME.DE": {
+      "stueck": 1.793693,
+      "einstandskurs": 37.26931332111359,
+      "hoechstkurs": 37.26931332111359,
+      "kaufzeit": "2026-12-11 10:54:10.446907+01:00",
+      "kosten": 67.8497064188882,
+      "motor": "schnell"
+    },
+    "SOL-EUR": {
+      "stueck": 1.260255,
+      "einstandskurs": 52.88321643161774,
+      "hoechstkurs": 52.88321643161774,
+      "kaufzeit": "2026-12-11 10:54:10.446907+01:00",
+      "kosten": 67.64633792402842,
       "motor": "schnell"
     }
   },
@@ -63,7 +79,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-11",
-    "anzahl": 2
+    "anzahl": 4
   },
   "pausiert": null,
   "verkauf_angefordert": null,
