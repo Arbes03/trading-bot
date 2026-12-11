@@ -13,7 +13,7 @@
     "FME.DE": {
       "stueck": 1.793693,
       "einstandskurs": 37.26931332111359,
-      "hoechstkurs": 37.349998474121094,
+      "hoechstkurs": 37.45000076293945,
       "kaufzeit": "2026-12-11 10:54:10.446907+01:00",
       "kosten": 67.8497064188882,
       "motor": "schnell"
@@ -29,7 +29,7 @@
     "SY1.DE": {
       "stueck": 0.688,
       "einstandskurs": 96.66415938949586,
-      "hoechstkurs": 96.66415938949586,
+      "hoechstkurs": 96.83999633789062,
       "kaufzeit": "2026-12-11 11:05:07.319367+01:00",
       "kosten": 67.50494165997316,
       "motor": "schnell"
@@ -37,7 +37,7 @@
     "DTG.DE": {
       "stueck": 1.41936,
       "einstandskurs": 44.38109143161774,
-      "hoechstkurs": 44.470001220703125,
+      "hoechstkurs": 44.58000183105469,
       "kaufzeit": "2026-12-11 11:16:13.531504+01:00",
       "kosten": 63.992745934380956,
       "motor": "schnell"
