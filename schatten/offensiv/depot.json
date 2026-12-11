@@ -1,5 +1,5 @@
 {
-  "bargeld": 152.61444682412892,
+  "bargeld": 0.09333851475389565,
   "gewinnkonto": 1.6679844036839597,
   "positionen": {
     "VNA.DE": {
@@ -13,9 +13,17 @@
     "FB2A.DE": {
       "stueck": 0.254445,
       "einstandskurs": 589.247250579834,
-      "hoechstkurs": 613.2999877929688,
+      "hoechstkurs": 615.2000122070312,
       "kaufzeit": "2026-12-11 09:37:14.563012+01:00",
       "kosten": 150.93101667378585,
+      "motor": "offensiv"
+    },
+    "1YD.DE": {
+      "stueck": 0.48905,
+      "einstandskurs": 309.82743750000003,
+      "hoechstkurs": 309.82743750000003,
+      "kaufzeit": "2026-12-11 15:52:34.051939+01:00",
+      "kosten": 152.52110830937502,
       "motor": "offensiv"
     }
   },
@@ -32,7 +40,7 @@
   },
   "kaeufe_heute": {
     "tag": "2026-12-11",
-    "anzahl": 1
+    "anzahl": 2
   },
   "pausiert": null,
   "verkauf_angefordert": null,
